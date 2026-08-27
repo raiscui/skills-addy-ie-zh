@@ -267,7 +267,7 @@ export const skills: Skill[] = [
     summary: 'Five-axis review, ~100-line change sizing, severity labels, review-speed norms.',
     useWhen: 'Before merging any change.',
     description:
-      'Conducts multi-axis code review across correctness, readability, architecture, security, and performance. Change sizing (~100 lines), severity labels (Nit/Optional/FYI), review speed norms, and splitting strategies.',
+      'Conducts multi-axis code review across correctness, readability, architecture, security, and performance. Change sizing (~100 lines), severity labels (Critical/Required/Optional/Nit), review speed norms, and splitting strategies.',
     tags: ['review', 'quality', 'security'],
     featured: true,
   },
