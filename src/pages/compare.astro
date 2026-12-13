@@ -2,58 +2,58 @@
 import Base from '../layouts/Base.astro';
 import { REPO_URL } from '../data/skills';
 
-const cols = ['agent-skills', 'Superpowers', 'Matt Pocock’s skills'];
+const cols = ['agent-skills', 'Superpowers', 'Matt Pocock 的 skills'];
 const rows = [
   {
-    label: 'Core idea',
+    label: '核心理念',
     values: [
-      'Encode the full senior-engineering lifecycle as skills',
-      'A complete development methodology built on composable skills',
-      'One expert’s Claude Code workflow, open-sourced',
+      '将资深工程师的完整生命周期编码为技能',
+      '基于可组合技能构建的完整开发方法论',
+      '一位资深工程师开源的个人 Claude Code 工作流',
     ],
   },
   {
-    label: 'Organizing principle',
+    label: '组织原则',
     values: [
-      'SDLC phases (Define → Ship) behind a meta-skill router',
-      'A single disciplined loop: brainstorm, plan, execute, review',
-      'A curated toolbox of focused, composable commands',
+      '以 SDLC 阶段（Define → Ship）为骨架，由元技能（meta-skill）负责路由',
+      '单一而严谨的闭环：头脑风暴、规划、执行、审查',
+      '一组经过精选、专注且可组合的命令工具箱',
     ],
   },
   {
-    label: 'Catalog size',
-    values: ['24 skills across the whole lifecycle', '~14 skills, deep on the inner build loop', '~30 skills, grouped by area'],
+    label: '技能目录规模',
+    values: ['覆盖全生命周期的 24 个技能', '约 14 个技能，深耕内部构建闭环', '约 30 个技能，按领域分组'],
   },
   {
-    label: 'Lifecycle coverage',
+    label: '生命周期覆盖',
     values: [
-      'Broad: idea → API/UI → security → perf → CI/CD → observability → launch',
-      'Deep but narrow: TDD, debugging, planning, review, skill authoring',
-      'Define & Build heavy: grilling, PRDs, issues, TDD, triage',
+      '全面：创意 → API/UI → 安全 → 性能 → CI/CD → 可观测性 → 上线',
+      '深度但聚焦：TDD、调试、规划、审查、技能编写',
+      '偏重定义与构建阶段：需求拷问（grilling）、PRD、Issue、TDD、分诊',
     ],
   },
   {
-    label: 'Distinctive mechanisms',
+    label: '特色机制',
     values: [
-      'Anti-rationalization tables + Red Flags in every skill; parallel review personas; reference checklists; a three-tier eval framework in CI',
-      'Subagent-driven development with a task reviewer and fix loop; git-worktree isolation; skills-that-write-skills',
-      'The grilling primitive; seam-based TDD; explicit user- vs model-invoked split',
+      '每个技能内置反合理化检查表与危险信号（Red Flags）；并行审查视角；参考检查清单；CI 中的三层评测框架',
+      '子代理驱动开发，配有任务审查者与修复循环；git-worktree 隔离；能编写技能的技能',
+      '需求拷问（grilling）原语；基于接缝（seam-based）的 TDD；明确区分用户调用与模型调用',
     ],
   },
   {
-    label: 'Quality measurement',
+    label: '质量度量',
     values: [
-      'Trigger, routing & behavioral evals against the catalog (some in CI)',
-      'Pressure-testing is core; the eval suite lives in a separate repo',
-      'None shipped in-repo',
+      '针对目录的触发、路由与行为评测（部分运行于 CI 中）',
+      '以压力测试为核心；评测套件位于独立仓库中',
+      '仓库内未附带评测套件',
     ],
   },
   {
-    label: 'Best for',
+    label: '最适用场景',
     values: [
-      'Driving a feature through every phase with a checkpoint at each',
-      'Long, autonomous, reasoning-heavy or exploratory work',
-      'A pragmatic, battle-tested daily loop - strongest at requirements & TDD',
+      '推动一个功能走完每个阶段，并在每步设置人工检查点',
+      '长周期、高度自主、偏重推理或探索性的任务',
+      '务实、经过实战检验的日常开发闭环——尤以需求梳理与 TDD 见长',
     ],
   },
 ];
@@ -63,47 +63,40 @@ const projects = [
     name: 'Superpowers',
     by: 'obra / Jesse Vincent',
     href: 'https://github.com/obra/superpowers',
-    body: 'A full development methodology that bets on autonomy and upfront reasoning. A session runs a deliberately linear pipeline - Socratic brainstorming, executable plans, then subagent-driven execution with a task reviewer signing off before each task closes. Git worktrees isolate parallel work. Strong when you hand off a sizable chunk and want a reviewed result back; heavier on small changes.',
+    body: '一套把赌注押在自主性与前置推理上的完整开发方法论。一次会话会沿着刻意设计的线性流水线推进——苏格拉底式头脑风暴、可执行计划，随后由子代理驱动执行，并在每个任务关闭前由任务审查者签字放行。通过 Git worktree 隔离并行工作。当你希望交付一个体量较大的任务并拿回经过审查的结果时，它非常强大；对于小改动则略显厚重。',
   },
   {
-    name: 'Matt Pocock’s skills',
+    name: 'Matt Pocock 的 skills',
     by: 'mattpocock',
     href: 'https://github.com/mattpocock/skills',
-    body: 'The Claude Code skills one very good engineer actually uses, developed in public with visible in-progress/ and deprecated/ folders. The center of gravity is grilling - a reusable one-question-at-a-time interrogation loop. Authentic and sharp; Claude-Code-first in practice, with thinner coverage past Build and no in-repo evals.',
+    body: '一位非常优秀的工程师在日常中真实使用的 Claude Code 技能集合，全程公开迭代，甚至可以看到 in-progress/ 和 deprecated/ 目录。它的重心在于 grilling——一种可复用的、每次只追问一个问题的深度拷问循环。风格真实犀利；实践中主要面向 Claude Code，在构建之后的阶段覆盖较薄，且仓库内没有评测套件。',
   },
 ];
 ---
 
 <Base
-  title="How it compares - agent-skills"
-  description="An honest, side-by-side map of agent-skills vs Superpowers and Matt Pocock’s skills. None is best in the abstract - it depends on the work in front of you."
+  title="横向对比 - agent-skills"
+  description="一份坦诚的横向对比图谱：agent-skills 对比 Superpowers 与 Matt Pocock 的 skills。没有抽象意义上的绝对最佳——一切取决于你手头的任务。"
 >
   <section class="cmp-hero">
     <div class="grid-bg"></div>
     <div class="container cmp-hero-inner">
-      <span class="eyebrow">Honest positioning</span>
-      <h1 class="cmp-h1">How agent-skills compares</h1>
+      <span class="eyebrow">坦诚定位</span>
+      <h1 class="cmp-h1">agent-skills 与同类方案的对比</h1>
       <p class="cmp-lede">
-        People ask how this relates to the two other collections they hear about most -
-        <strong>Superpowers</strong> and <strong>Matt Pocock’s skills</strong>. All three
-        are good, share DNA, and are worth learning from. This is an honest map of how they’re
-        <em>shaped</em> differently, so you can pick what fits - or borrow across all three.
+        经常有人问这套技能包与另外两个最常听到的集合——<strong>Superpowers</strong> 和 <strong>Matt Pocock 的 skills</strong>——有何异同。三者都很优秀，共享相似的基因，也都值得学习。下面是一份关于它们各自<em>形态</em>差异的坦诚梳理，方便你按需选择——或者兼收并蓄。
       </p>
       <div class="cmp-tldr">
         <span class="cmp-tldr-tag mono">TL;DR</span>
         <p>
-          They optimize for different moments. <strong>agent-skills</strong> organizes the
-          whole lifecycle with review personas, anti-rationalization guards, and an in-repo eval
-          framework. <strong>Superpowers</strong> leans into autonomous, reasoning-heavy runs.
-          <strong>Matt Pocock’s skills</strong> are a sharp, opinionated daily toolkit with a
-          signature “grill me” loop.
+          它们针对的是不同的开发时刻。<strong>agent-skills</strong> 通过审查视角、反合理化护栏和仓库内评测框架来组织完整的生命周期；<strong>Superpowers</strong> 侧重于自主、高强度的推理式执行；<strong>Matt Pocock 的 skills</strong> 则是一套观点鲜明、锋利实用的日常工具箱，并以标志性的“grill me”追问循环为核心。
         </p>
       </div>
     </div>
   </section>
 
   <section class="container cmp-section">
-    <h2 class="cmp-h2">At a glance</h2>
+    <h2 class="cmp-h2">一览对比</h2>
     <div class="table-scroll">
       <table class="cmp-table">
         <thead>
@@ -127,13 +120,12 @@ const projects = [
       </table>
     </div>
     <p class="cmp-note">
-      We deliberately leave out star counts and adoption figures - they’re cited wildly
-      differently and change weekly. All three are actively used and maintained.
+      我们刻意略去了 Star 数与采用率数据——这类数字往往口径不一且每周都在变化。三个项目都在持续活跃使用与维护中。
     </p>
   </section>
 
   <section class="container cmp-section">
-    <h2 class="cmp-h2">The other two, in their own terms</h2>
+    <h2 class="cmp-h2">另外两个项目各自的定位</h2>
     <div class="proj-grid">
       {projects.map((p) => (
         <article class="card proj-card">
@@ -143,7 +135,7 @@ const projects = [
           </div>
           <p class="proj-body">{p.body}</p>
           <a href={p.href} target="_blank" rel="noopener" class="proj-link">
-            View repo
+            查看仓库
             <svg viewBox="0 0 16 16" fill="none"><path d="M5 3.5h7.5V11M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </article>
@@ -153,15 +145,10 @@ const projects = [
 
   <section class="container cmp-section">
     <div class="h2h card">
-      <span class="eyebrow">A real head-to-head</span>
-      <h2 class="cmp-h2">Superpowers vs. agent-skills, same repo &amp; prompt</h2>
+      <span class="eyebrow">真实同台对比</span>
+      <h2 class="cmp-h2">Superpowers vs. agent-skills，同一仓库与同一提示词</h2>
       <p class="h2h-body">
-        Om Mishra ran a controlled experiment - same model, same repo, same prompt in Claude
-        Code, changing only the skill framework. agent-skills moved to code faster
-        (~8 min vs ~12) and ran <strong>more validation passes</strong> (7 vs 5, including the
-        full test suite), which caught a compatibility issue outside the immediate feature.
-        Superpowers invested more upfront architectural reasoning. Token efficiency was
-        effectively identical. His honest conclusion: pick the tool to the task.
+        Om Mishra 进行了一次受控实验——在 Claude Code 中使用相同的模型、相同的仓库和相同的提示词，仅替换技能框架。结果显示，agent-skills 更快进入编码阶段（约 8 分钟对比约 12 分钟），并执行了<strong>更多轮验证</strong>（7 轮对比 5 轮，包含完整测试套件），从而提前捕获了一个当前功能之外的兼容性问题。Superpowers 则在前置架构推理上投入了更多精力。两者的 Token 效率几乎一致。他给出的坦诚结论是：根据任务挑选合适的工具。
       </p>
       <a
         href="https://www.linkedin.com/pulse/superpowers-vs-agent-skills-faster-shipping-safer-reasoning-om-mishra-dzakf/"
@@ -169,7 +156,7 @@ const projects = [
         rel="noopener"
         class="btn btn-secondary"
       >
-        Read the write-up
+        阅读原文报告
         <svg viewBox="0 0 16 16" fill="none"><path d="M5 3.5h7.5V11M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -179,11 +166,11 @@ const projects = [
     <hr class="hairline" />
     <div class="cmp-cta-inner">
       <div>
-        <h2 class="cmp-h2">Read the full comparison</h2>
-        <p class="cmp-p">The complete write-up covers how to decide in practice, phase by phase.</p>
+        <h2 class="cmp-h2">阅读完整对比</h2>
+        <p class="cmp-p">完整文章按阶段逐一拆解，说明在实践中该如何做出选择。</p>
       </div>
       <a href={`${REPO_URL}/blob/main/docs/comparison.md`} target="_blank" rel="noopener" class="btn btn-primary">
-        Full comparison on GitHub
+        在 GitHub 上查看完整对比
         <svg viewBox="0 0 16 16" fill="none"><path d="M5 3.5h7.5V11M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>

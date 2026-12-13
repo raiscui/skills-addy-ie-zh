@@ -1,6 +1,7 @@
 ---
 import type { Skill } from '../data/skills';
 import { phaseMap } from '../data/skills';
+import { withBase } from '../utils/url';
 
 interface Props {
   skill: Skill;
@@ -10,7 +11,7 @@ const phase = phaseMap[skill.phase];
 ---
 
 <a
-  href={`/skills/${skill.slug}/`}
+  href={withBase(`/skills/${skill.slug}/`)}
   class="card skill-card"
   style={`--h:${phase.hue}`}
   data-phase={skill.phase}

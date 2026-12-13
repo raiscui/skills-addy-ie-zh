@@ -1,90 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import { REPO_URL } from '../data/skills';
+import { withBase } from '../utils/url';
 
-// From prompting to loops: the five primitives, and where skills sit.
+// 从提示词到循环：五个核心原语，以及技能所处的位置。
 const primitives = [
-  { name: 'Automations', job: 'Discovery and triage on a schedule', tools: 'Codex Automations · Claude Code /loop, cron, hooks' },
-  { name: 'Worktrees', job: 'Isolate parallel work so agents do not collide', tools: 'git worktree · isolation: worktree' },
-  { name: 'Skills', job: 'Encode project knowledge and the checks that make done mean something', tools: 'SKILL.md, this pack', highlight: true },
-  { name: 'Connectors', job: 'Let the loop act in your real tools', tools: 'MCP servers, plugins' },
-  { name: 'Subagents', job: 'Keep the maker away from the checker', tools: '.claude/agents · .codex/agents' },
-  { name: 'State', job: 'Remember what is done across runs', tools: 'Markdown, a Linear board' },
+  { name: '自动化', job: '按计划周期执行发现与分诊', tools: 'Codex Automations · Claude Code /loop, cron, hooks' },
+  { name: 'Worktrees', job: '隔离并行工作，避免 Agent 互相冲突', tools: 'git worktree · isolation: worktree' },
+  { name: 'Skills', job: '沉淀项目知识，以及让“完成”真正有意义的检查项', tools: 'SKILL.md, 本技能包', highlight: true },
+  { name: '连接器', job: '让循环在你的真实工具中执行操作', tools: 'MCP servers, plugins' },
+  { name: 'Subagents', job: '将编写者与检查者分离', tools: '.claude/agents · .codex/agents' },
+  { name: '状态管理', job: '跨运行周期记住已完成的事项', tools: 'Markdown, Linear 看板' },
 ];
 
-// Autonomy ladder: how much you delegate, and what agent-skills does at each rung.
+// 自主性阶梯：你授权多少，agent-skills 在每一级阶梯上承担什么职责。
 const ladder = [
   {
-    rung: 'Interactive',
-    where: 'Human in the inner loop',
+    rung: '交互式',
+    where: '人类处于内循环之中',
     cmds: '/spec · /plan · /build · /review',
-    body: 'You drive each phase and approve at every step. The skills structure the work and force the verification; you read every result. This is where you build understanding of unfamiliar or high-stakes code.',
+    body: '由你主导每个阶段，并在每一步进行审批。技能负责规范工作流并强制执行验证；你会审阅每一项结果。这也是你在陌生或高风险代码中建立理解的方式。',
     hue: 205,
   },
   {
-    rung: 'Supervised autonomy',
-    where: 'Human at the plan gate and on failures',
+    rung: '受监督的自主执行',
+    where: '人类把关计划入口与失败断点',
     cmds: '/build auto',
-    body: 'You approve the plan once, then the agent implements every task in one pass. It stays test-driven and commits per task, and it pauses on failures or risky steps. You removed the stepping between tasks, not the verification.',
+    body: '你只需批准一次计划，Agent 便会在单次流程中实现所有任务。它仍保持测试驱动并按任务提交，遇到失败或高风险步骤时会暂停。你省去的是任务之间的逐步确认，而不是验证环节。',
     hue: 40,
   },
   {
-    rung: 'Unattended loop',
-    where: 'Human at the boundary, reviewing evidence',
-    cmds: 'your harness /loop or /goal, around the skills',
-    body: 'A loop primitive in your harness, not part of this pack (Claude Code /loop, or a run-until-done /goal in Claude Code and Codex), runs the skills on a cadence or until a verifiable stop condition holds, with a separate checker grading the result. You review the evidence and give the verdict. Only earn this rung for loops you can cheaply and reliably verify.',
+    rung: '无人值守循环',
+    where: '人类驻守边界，负责审阅证据',
+    cmds: '由宿主环境的 /loop 或 /goal 包裹技能运行',
+    body: '由你的执行框架提供循环原语（并非本技能包的一部分，例如 Claude Code 的 /loop，或 Claude Code 与 Codex 中“运行直至完成”的 /goal），按固定周期或直到满足可验证的停止条件为止持续运行技能，并由独立的检查者评估结果。你负责审阅证据并给出最终裁决。只有当你能低成本且可靠地验证循环时，才适合采用这一层级。',
     hue: 145,
   },
 ];
 
 const lightsOff = [
-  'The check is cheap, high-frequency, and hard to fake: a green-or-red oracle',
-  'test-driven-development: the suite passes or it does not',
-  'browser-testing-with-devtools and performance-optimization: Core Web Vitals targets are met or missed',
-  'code-review-and-quality run by a subagent against a real rubric',
-  'The loop is short (roughly three to ten steps) so mistakes cannot hide in the corners',
+  '检查成本低、频率高且难以作弊：一个明确“通过或失败”的判定基准（oracle）',
+  'test-driven-development：测试套件要么全部通过，要么失败',
+  'browser-testing-with-devtools 与 performance-optimization：Core Web Vitals 指标达标或未达标',
+  '由子代理依据明确评分标准执行的 code-review-and-quality',
+  '循环足够短（大约三到十步），错误无处藏身',
 ];
 
 const lightsOn = [
-  'A wrong answer is expensive and only a person can catch it',
-  'security-and-hardening: auth, secrets, untrusted input, anything in the OWASP surface',
-  'api-and-interface-design: a public contract that Hyrum’s Law will freeze',
-  'Large blast radius, billing, migrations, or a decision that shapes a year of work',
-  'Brownfield behavior that lives in the scars, not the code',
+  '错误答案的代价高昂，且只有人类才能发现问题',
+  'security-and-hardening：认证、密钥、不可信输入，以及任何涉及 OWASP 攻击面的内容',
+  'api-and-interface-design：一旦发布就会被海勒姆定律（Hyrum’s Law）固化的公共契约',
+  '影响面广、涉及计费、数据迁移，或影响未来一整年工作的架构决策',
+  '那些只存在于历史伤痕而非代码字面中的遗留系统（Brownfield）行为',
 ];
 
 const costs = [
   {
-    name: 'Cognitive surrender',
-    body: 'A loop that runs itself makes it tempting to accept whatever it returns. The skills’ anti-rationalization tables and verdict step exist to keep an opinion in the room. The output is still your answer, with all the accountability attached.',
+    name: '认知让渡',
+    body: '能自己运转的循环，很容易让人产生“直接接受任何输出”的诱惑。技能中的反合理化检查表（anti-rationalization tables）和裁决步骤，就是为了在流程中保留独立判断。最终输出依然是你的答案，所有责任也仍由你承担。',
   },
   {
-    name: 'Comprehension debt',
-    body: 'The faster the loop ships code you did not write, the wider the gap between what exists and what you understand. Sampling and reading are how you pay it down. A smooth loop grows the debt faster, with the tests green the whole way.',
+    name: '理解债务',
+    body: '循环交付你未亲手编写的代码越快，现有代码与你实际理解之间的鸿沟就越宽。通过抽样阅读来偿还这笔债务。运转越顺畅的循环，即便测试全程绿灯，理解债务积累得也越快。',
   },
   {
-    name: 'Orchestration tax',
-    body: 'It is easy to spin up many agents; your review bandwidth does not parallelize. Your attention is the real ceiling on how many loops you can run, not the tooling. Spend it on the constraints and the dangerous assumptions.',
+    name: '编排税',
+    body: '同时拉起大量 Agent 很容易，但你的审阅带宽无法并行扩展。真正限制你能运行多少个循环的是你的注意力，而不是工具链。把注意力集中在约束条件与危险假设上。',
   },
 ];
 ---
 
 <Base
-  title="Loop engineering with agent-skills - keep the human on the outer loop"
-  description="How to use agent-skills when you move from prompting to designing loops, software factories, and loop primitives in Claude Code and Codex. A grounded take: the skills are the verification inside the loop, so you can own the outer loop."
+  title="使用 agent-skills 进行循环工程 - 让人类掌控外循环"
+  description="当你从单次提示词转向在 Claude Code 和 Codex 中设计循环、软件工厂与循环原语时，如何使用 agent-skills。务实的视角：技能是内循环中的验证机制，让你得以稳稳掌控外循环。"
 >
   <!-- HERO -->
   <section class="lp-hero">
     <div class="grid-bg"></div>
     <div class="container lp-hero-inner">
-      <span class="eyebrow">Guide · Loop engineering</span>
-      <h1 class="lp-h1">Put the skills in the loop.<br />Keep yourself on the outer one.</h1>
+      <span class="eyebrow">指南 · 循环工程</span>
+      <h1 class="lp-h1">将技能放入内循环。<br />让自己掌控外循环。</h1>
       <p class="lp-lede">
-        The way you work with coding agents is shifting from prompting turn by turn to
-        <strong>designing loops that prompt the agent for you</strong> - automations, worktrees,
-        subagents, software factories in Claude Code and Codex. agent-skills is built for that
-        shift. The skills are the verification you put <em>inside</em> the loop, so its output is
-        evidence you can stand behind on the <em>outside</em>.
+        你与编程 Agent 协作的方式，正在从逐轮输入提示词转变为<strong>为你自动构造提示词的循环设计</strong>——在 Claude Code 和 Codex 中运用自动化、worktree、子代理与软件工厂。agent-skills 正是为此而生。技能是你放入<em>内循环</em>的验证机制，让你在<em>外循环</em>中拥有可托付的实证依据。
       </p>
     </div>
   </section>
@@ -92,23 +89,15 @@ const costs = [
   <!-- THE SHIFT -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">01</span> The shift</span>
-      <h2 class="lp-h2">From prompting to loops</h2>
+      <span class="eyebrow"><span class="lp-num">01</span> 范式转变</span>
+      <h2 class="lp-h2">从提示词工程走向循环工程</h2>
     </div>
     <div class="lp-prose">
       <p>
-        Boris Cherny, who leads Claude Code at Anthropic, put it bluntly: <em>"I don't prompt
-        Claude anymore. I have loops running that prompt Claude and figuring out what to do. My
-        job is to write loops."</em> A loop is one agent doing a single job on repeat: gather
-        context, act, check the result, and go again until some condition is met. Stack loops and
-        you get a software factory - many harnessed loops feeding a review gate, with a human
-        owning the whole thing from above.
+        Anthropic 的 Claude Code 负责人 Boris Cherny 说得很直白：<em>“我不再亲自向 Claude 发提示词了。我让循环来向 Claude 发提示词并决定下一步该做什么。我的工作是编写循环。”</em>所谓循环，就是让一个 Agent 反复执行单一职责：收集上下文、采取行动、检查结果，然后继续下一轮，直到满足特定条件。将多个循环叠加起来，你就得到了一座软件工厂——多个受控循环共同向审查关卡输送产物，而人类站在全局之上统揽一切。
       </p>
       <p>
-        A loop needs five primitives plus somewhere to keep state, and Claude Code and Codex both
-        ship all of them now. Skills are one of the five. Their job in the loop is specific and it
-        is the reason this pack matters here: <strong>they encode the project knowledge the agent
-        would otherwise guess, and the checks that make "done" mean something.</strong>
+        一个循环需要五个原语加上一处保存状态的位置，如今 Claude Code 和 Codex 都已内置了这些能力。技能（Skills）正是五者之一，也是本技能包在此处发挥关键价值的原因：<strong>它们将 Agent 原本只能靠猜的项目知识编码固化，并定义了让“完成”真正有意义的检查标准。</strong>
       </p>
     </div>
 
@@ -128,36 +117,27 @@ const costs = [
   <!-- MENTAL MODEL + DIAGRAM -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">02</span> The mental model</span>
-      <h2 class="lp-h2">Agents run the inner loop. You own the outer loop.</h2>
+      <span class="eyebrow"><span class="lp-num">02</span> 心智模型</span>
+      <h2 class="lp-h2">Agent 跑在内循环，你掌控外循环。</h2>
       <p class="lp-sub">
-        Inside the system there is one kind of thing: capability - investigate, implement, verify,
-        repeat. Outside there is one kind of thing: agency - decide, verify, approve, own. The
-        boundary between them is evidence.
+        系统内部只有一件事：执行能力——调研、实现、验证、周而复始。系统外部只有一件事：主体裁决——决策、核验、批准、担责。两者之间的边界就是证据。
       </p>
     </div>
 
     <figure class="lp-figure">
-      <a href="/teach/diagrams/inner-outer-loop.svg" target="_blank" rel="noopener">
-        <img src="/teach/diagrams/inner-outer-loop.svg" alt="Agents run the inner loop; you own the outer loop, with evidence crossing the boundary" width="1280" height="720" loading="lazy" />
+      <a href={withBase('/teach/diagrams/inner-outer-loop.svg')} target="_blank" rel="noopener">
+        <img src={withBase('/teach/diagrams/inner-outer-loop.svg')} alt="Agent 运行于内循环，你掌控外循环，证据跨越两者边界" width="1280" height="720" loading="lazy" />
       </a>
       <figcaption>
-        The skills live inside the loop and force the verification. What crosses the boundary is
-        evidence - diffs, tests, logs. You stay in the constraints, sampling, audit, and ownership
-        loops, and you keep the verdict.
-        <a href="/teach/diagrams/inner-outer-loop.svg" download class="fig-dl">SVG</a>
-        <a href="/teach/diagrams/inner-outer-loop.png" download class="fig-dl">PNG</a>
+        技能驻留在循环内部，强制推进验证。跨越边界传递的是证据——diff、测试结果、日志。你停留在约束设定、抽样审阅、审计与权责归属的外循环中，并牢牢握住最终裁决权。
+        <a href={withBase('/teach/diagrams/inner-outer-loop.svg')} download class="fig-dl">SVG</a>
+        <a href={withBase('/teach/diagrams/inner-outer-loop.png')} download class="fig-dl">PNG</a>
       </figcaption>
     </figure>
 
     <div class="lp-prose">
       <p>
-        Trusting the loop does not mean removing the human. It means the human does not need to be
-        in the <em>inner</em> loop. You move to the loops only a person can hold: what constraints
-        and invariants to set, how much output to sample and read, what evidence to keep and be
-        able to explain, and which part of the production boundary you own. The agent can ship more
-        than you can review, so the scarce resource is your judgment, informed by the quality
-        signals the skills produce.
+        信任循环，并不意味着把人移出流程，而是人不再需要留在<em>内循环</em>里。你把重心转移到只有人才能掌控的循环中：设定哪些约束与不变量、抽样阅读多少产出、保留哪些自己能够解释清楚的证据，以及你对生产边界的哪一部分负责。Agent 的产出速度可以轻易超过你的审阅能力，因此真正的稀缺资源是你的判断力——而技能产出的质量信号正是支撑判断的依据。
       </p>
     </div>
   </section>
@@ -167,13 +147,10 @@ const costs = [
   <!-- AUTONOMY LADDER -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">03</span> Back pressure</span>
-      <h2 class="lp-h2">Grant only as much autonomy as you can verify</h2>
+      <span class="eyebrow"><span class="lp-num">03</span> 反向压力</span>
+      <h2 class="lp-h2">你能验证多少，就授予多少自主权</h2>
       <p class="lp-sub">
-        The rule for a factory: hand a loop only as much autonomy as you can cheaply and reliably
-        verify, and not one inch more. The skill commands, and the loop primitives you wrap around
-        them, map to rungs of that ladder. The skills are what make each rung safe, because they
-        force the check that produces the evidence.
+        软件工厂的铁律是：你能低成本且可靠地验证多少，就只给循环多少自主权，一寸也不多给。技能命令与包裹它们的循环原语，正好对应这架阶梯的各个层级。技能之所以让每一级都安全可控，是因为它们会强制执行产出证据所需的检查。
       </p>
     </div>
 
@@ -202,12 +179,10 @@ const costs = [
   <!-- LIGHTS ON / OFF -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">04</span> Which loops earn the dark</span>
-      <h2 class="lp-h2">Decide where to leave the lights on</h2>
+      <span class="eyebrow"><span class="lp-num">04</span> 哪些循环配得上“熄灯运行”</span>
+      <h2 class="lp-h2">决定在哪里留着灯</h2>
       <p class="lp-sub">
-        A dark factory ships code no human has read, verified only by other machines. That is fine
-        for some loops and dangerous for others. The skilled job is flipping each switch on purpose,
-        not setting them all to the same mode.
+        “黑灯工厂（dark factory）”交付的是人类未曾通读、仅由其他机器验证的代码。这对某些循环完全可行，对另一些则极其危险。工程师的专业功力在于有意识地拨动每一盏开关，而不是把所有开关都设为同一种模式。
       </p>
     </div>
 
@@ -215,14 +190,14 @@ const costs = [
       <div class="switch-card off">
         <div class="switch-head">
           <span class="switch-dot"></span>
-          <h3>Lights out is fine when</h3>
+          <h3>适合熄灯运行的场景</h3>
         </div>
         <ul>{lightsOff.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div class="switch-card on">
         <div class="switch-head">
           <span class="switch-dot"></span>
-          <h3>Keep the lights on when</h3>
+          <h3>必须留着灯的场景</h3>
         </div>
         <ul>{lightsOn.map((x) => <li>{x}</li>)}</ul>
       </div>
@@ -234,27 +209,22 @@ const costs = [
   <!-- WORKED EXAMPLE -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">05</span> A loop with skills in it</span>
-      <h2 class="lp-h2">The maker and the checker are different agents</h2>
+      <span class="eyebrow"><span class="lp-num">05</span> 嵌入技能的循环实例</span>
+      <h2 class="lp-h2">编写者与检查者必须是不同的 Agent</h2>
       <p class="lp-sub">
-        The most useful structural move in a loop is splitting the agent that writes from the agent
-        that checks. The model that wrote the code grades its own homework too kindly. This is
-        exactly what <code class="ic">/ship</code> does when it fans out to review personas, and
-        what <code class="ic">doubt-driven-development</code> does to any confident decision.
+        在循环设计中，最有效的结构性动作就是把写代码的 Agent 和检查代码的 Agent 拆分开来。写下代码的那同一个模型，在批改自己作业时总是过于宽容。这正是 <code class="ic">/ship</code> 分发给多个审查视角的原因，也是 <code class="ic">doubt-driven-development</code> 对任何自信结论所做的检验。
       </p>
     </div>
 
     <ol class="flow">
-      <li><span class="flow-n mono">1</span><div><strong>An automation runs on a schedule.</strong> Its prompt calls a triage skill that reads yesterday’s CI failures, open issues, and recent commits, and writes findings to a state file.</div></li>
-      <li><span class="flow-n mono">2</span><div><strong>Each finding opens an isolated worktree.</strong> A subagent drafts the fix following <code class="ic">incremental-implementation</code> and <code class="ic">test-driven-development</code> - thin slices, each tested and committed.</div></li>
-      <li><span class="flow-n mono">3</span><div><strong>A second subagent reviews the draft.</strong> It applies <code class="ic">code-review-and-quality</code> and, where it matters, the <code class="ic">security-auditor</code> persona, against the project skills and existing tests.</div></li>
-      <li><span class="flow-n mono">4</span><div><strong>Evidence crosses the boundary.</strong> The loop opens a PR with the diff, the passing tests, and a short rationale. Anything it cannot verify lands in your inbox.</div></li>
-      <li><span class="flow-n mono">5</span><div><strong>You give the verdict.</strong> You read the evidence and decide: ship, block, redirect, or narrow. The state file remembers what passed, so tomorrow’s run picks up where this one stopped.</div></li>
+      <li><span class="flow-n mono">1</span><div><strong>自动化任务按计划运行。</strong>它的提示词调用分诊技能，读取昨天的 CI 失败记录、未关闭 Issue 与近期提交，并将发现的问题写入状态文件。</div></li>
+      <li><span class="flow-n mono">2</span><div><strong>每个问题开启独立的 worktree。</strong>一个子代理遵循 <code class="ic">incremental-implementation</code> 与 <code class="ic">test-driven-development</code> 起草修复——小步切分，每步都有测试与提交。</div></li>
+      <li><span class="flow-n mono">3</span><div><strong>第二个子代理审查这份草稿。</strong>它结合项目技能与既有测试，应用 <code class="ic">code-review-and-quality</code>，并在关键处引入 <code class="ic">security-auditor</code> 审查视角。</div></li>
+      <li><span class="flow-n mono">4</span><div><strong>证据跨越边界。</strong>循环创建一个附带 diff、通过测试记录及简短理由的 PR；任何无法自行验证的事项都会进入你的收件箱。</div></li>
+      <li><span class="flow-n mono">5</span><div><strong>由你给出最终裁决。</strong>你审阅证据并决定：发布、拦截、调整方向或收窄范围。状态文件会记录哪些已经通过，明天的运行将从本次停下的地方继续。</div></li>
     </ol>
     <p class="flow-note">
-      You designed that once. You did not prompt any single step. And it runs the same in Codex or
-      Claude Code, because the primitives are the same - the skills are the part that stays constant
-      as you move between harnesses.
+      这套流程你只需设计一次，无需为任何单一步骤手写提示词。而且它在 Codex 和 Claude Code 中的运行方式完全一致，因为底层原语是相同的——当你在不同执行框架之间切换时，技能本身就是保持不变的那一部分。
     </p>
   </section>
 
@@ -263,12 +233,10 @@ const costs = [
   <!-- WHAT IT DOESN'T DO -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">06</span> What the loop does not do for you</span>
-      <h2 class="lp-h2">Three costs that get sharper, not softer</h2>
+      <span class="eyebrow"><span class="lp-num">06</span> 循环不会替你承担的事</span>
+      <h2 class="lp-h2">三种只会加剧、不会减轻的代价</h2>
       <p class="lp-sub">
-        A loop running unattended is a loop making mistakes unattended. The skills give you back
-        pressure, but "done" is a claim, not a proof. These three costs grow as the loop gets
-        smoother, so design against them deliberately.
+        无人值守运行的循环，就是无人值守犯错的循环。技能能为你提供反向校验压力，但“完成”只是一种声明，而非证明。随着循环运转得越来越顺滑，以下三种代价会同步放大，因此必须有意识地针对它们进行设计。
       </p>
     </div>
     <div class="costs">
@@ -286,54 +254,51 @@ const costs = [
   <!-- ANTHROPIC-GROUNDED -->
   <section class="container lp-section">
     <div class="lp-head">
-      <span class="eyebrow"><span class="lp-num">07</span> The grounded take</span>
-      <h2 class="lp-h2">What we recommend</h2>
+      <span class="eyebrow"><span class="lp-num">07</span> 务实建议</span>
+      <h2 class="lp-h2">我们的推荐做法</h2>
       <p class="lp-sub">
-        This is how we suggest running the skills inside loops. It lines up with widely shared
-        guidance on building agents, which is part of why the skills are shaped the way they are.
+        以下是我们建议在循环中运行这些技能的方式。它与业界广泛认同的 Agent 构建指南高度一致，这也是这些技能之所以被设计成如今形态的原因之一。
       </p>
     </div>
     <div class="tenets">
       <div class="tenet">
-        <h3>Prefer the simplest thing that works</h3>
-        <p>Use a predefined workflow or graph where you can, and reach for open-ended autonomy only when the task genuinely needs it. A skill is a workflow with a shape you can trust, not a free-running agent.</p>
+        <h3>优先选择能奏效的最简方案</h3>
+        <p>能用预定义工作流或状态图时就优先使用，只在任务真正需要时才启用开放式自主执行。技能是一个形态可靠的工作流，而不是放任自流的 Agent。</p>
       </div>
       <div class="tenet">
-        <h3>Give the agent ground truth at each step</h3>
-        <p>Effective agents check progress against the environment - tool results, test runs, code execution - rather than their own say-so. Every skill ends in exactly that: evidence, not "seems right."</p>
+        <h3>在每一步为 Agent 提供客观事实</h3>
+        <p>高效的 Agent 会对照环境反馈——工具输出、测试运行、代码执行结果——来检验进展，而不是听信自己的一家之言。每个技能都以同样的标准收尾：拿出证据，而不是“看起来没问题”。</p>
       </div>
       <div class="tenet">
-        <h3>Pause for a human where evaluation is clear</h3>
-        <p>Agents should stop for human feedback at checkpoints and on blockers. The verdict step and the human checkpoint between phases are those pauses, placed where a wrong call is expensive.</p>
+        <h3>在评估标准明确之处为人类留出停顿</h3>
+        <p>Agent 应当在关键检查点与遇到阻塞时停下来等待人类反馈。裁决步骤以及阶段之间的人工检查点正是这样的停顿，被精准放置在误判成本最高的节点上。</p>
       </div>
       <div class="tenet">
-        <h3>Understanding is not free</h3>
-        <p>Anthropic’s own controlled trial found engineers who leaned on AI scored lower on comprehension of the resulting code. Reading what the loop makes is the antidote, and the reason to keep the lights on where it counts.</p>
+        <h3>理解能力并非免费</h3>
+        <p>Anthropic 自己的对照试验发现，过度依赖 AI 的工程师在产出代码的理解测验上得分更低。亲眼阅读循环产出的代码是唯一解药，也是你在关键领域必须“留着灯”的原因。</p>
       </div>
     </div>
     <p class="tenets-src">
-      Informed by public guidance on agent design, including Anthropic’s
-      <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>,
-      <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a>, and
-      <a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">research on AI assistance and coding skills</a>. References, not endorsements.
+      参考了公开的 Agent 设计指南，包括 Anthropic 的
+      <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>、
+      <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a> 以及
+      <a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">关于 AI 辅助与编程技能的研究</a>。仅作参考引用，不代表背书。
     </p>
   </section>
 
   <!-- CTA -->
   <section class="container lp-cta-wrap">
     <div class="lp-cta card">
-      <h2 class="lp-cta-title">Build the loop. Stay the engineer.</h2>
+      <h2 class="lp-cta-title">构建循环，保持工程师本色。</h2>
       <p class="lp-cta-sub">
-        Two people can build the same loop and get opposite results. One uses it to move faster on
-        work they understand; the other to avoid understanding the work. The loop cannot tell the
-        difference. You can.
+        两个人构建完全相同的循环，却可能得到截然相反的结果。一个用它来加速推进自己真正理解的工作；另一个用它来逃避理解工作本身。循环分不清这两者的区别，但你分得清。
       </p>
       <div class="lp-cta-links">
-        <a href="/docs/getting-started/" class="btn btn-primary">Install the skills</a>
-        <a href="/lifecycle/" class="btn btn-secondary">See the lifecycle</a>
+        <a href={withBase('/docs/getting-started/')} class="btn btn-primary">安装技能包</a>
+        <a href={withBase('/lifecycle/')} class="btn btn-secondary">查看生命周期</a>
       </div>
       <div class="lp-reading">
-        <span class="lp-reading-label mono">Further reading</span>
+        <span class="lp-reading-label mono">延伸阅读</span>
         <a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Loop Engineering</a>
         <a href="https://addyosmani.com/blog/own-the-outer-loop/" target="_blank" rel="noopener">Own the Outer Loop</a>
         <a href="https://addyosmani.com/blog/software-factories/" target="_blank" rel="noopener">Software Factories</a>

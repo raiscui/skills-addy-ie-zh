@@ -2,57 +2,58 @@
 import Base from '../../layouts/Base.astro';
 import CopyCommand from '../../components/CopyCommand.astro';
 import { INSTALL_CMD, REPO_URL, totalSkills } from '../../data/skills';
+import { withBase } from '../../utils/url';
 
 const platforms = [
   {
     id: 'claude-code',
     name: 'Claude Code',
-    intro: 'Install as a plugin via the marketplace, or point Claude at a local clone.',
+    intro: '通过插件市场直接安装，或让 Claude 指向本地克隆仓库。',
     steps: [
-      { label: 'Add the marketplace', cmd: '/plugin marketplace add addyosmani/agent-skills', prompt: '›' },
-      { label: 'Install the plugin', cmd: '/plugin install agent-skills@addy-agent-skills', prompt: '›' },
+      { label: '添加插件市场', cmd: '/plugin marketplace add addyosmani/agent-skills', prompt: '›' },
+      { label: '安装插件', cmd: '/plugin install agent-skills@addy-agent-skills', prompt: '›' },
     ],
-    note: 'SSH errors on install? Add the marketplace with the full HTTPS URL, or run `git config --global url."https://github.com/".insteadOf git@github.com:`.',
+    note: '安装时遇到 SSH 报错？可使用完整 HTTPS URL 添加市场，或执行 `git config --global url."https://github.com/".insteadOf git@github.com:`。',
     docHref: `${REPO_URL}#claude-code-recommended`,
   },
   {
     id: 'codex',
     name: 'Codex',
-    intro: 'Install as a native Codex plugin (Codex CLI v0.122+). Invoke skills with @ in chat.',
+    intro: '作为原生 Codex 插件安装（需 Codex CLI v0.122+）。在对话中输入 @ 即可调用技能。',
     steps: [
-      { label: 'Add the marketplace', cmd: 'codex plugin marketplace add addyosmani/agent-skills', prompt: '$' },
+      { label: '添加插件市场', cmd: 'codex plugin marketplace add addyosmani/agent-skills', prompt: '$' },
     ],
-    note: 'Codex reads the root skills/ directory directly through .codex-plugin/plugin.json.',
+    note: 'Codex 会通过 .codex-plugin/plugin.json 直接读取根目录下的 skills/ 目录。',
     docHref: `${REPO_URL}/blob/main/docs/codex-setup.md`,
   },
   {
     id: 'cursor',
     name: 'Cursor',
-    intro: 'Put workflow skills under .cursor/skills/ and short policies in .cursor/rules/*.mdc - don’t paste full skills into rules.',
+    intro: '将工作流技能放在 .cursor/skills/ 下，将简短规范放在 .cursor/rules/*.mdc 中 —— 不要把完整技能粘贴进 rules。',
     steps: [
-      { label: 'Install via the skills CLI', cmd: INSTALL_CMD, prompt: '$' },
+      { label: '通过 skills CLI 安装', cmd: INSTALL_CMD, prompt: '$' },
     ],
-    note: 'See the Cursor setup guide for the rules-vs-skills split.',
+    note: '关于 rules 与 skills 的职责拆分，请参阅 Cursor 配置指南。',
     docHref: `${REPO_URL}/blob/main/docs/cursor-setup.md`,
   },
   {
     id: 'antigravity',
     name: 'Antigravity',
-    intro: 'Install as a native plugin for skills, subagents, and slash commands.',
+    intro: '作为原生插件安装，一次即可启用技能、子智能体和斜杠指令。',
     steps: [
-      { label: 'Install from the repo', cmd: 'agy plugin install https://github.com/addyosmani/agent-skills.git', prompt: '$' },
+      { label: '从仓库安装', cmd: 'agy plugin install https://github.com/addyosmani/agent-skills.git', prompt: '$' },
     ],
-    note: 'See the Antigravity setup guide for local-clone installs.',
+    note: '如需通过本地克隆目录安装，请参阅 Antigravity 配置指南。',
     docHref: `${REPO_URL}/blob/main/docs/antigravity-setup.md`,
   },
   {
     id: 'others',
-    name: 'Others',
-    intro: 'Windsurf, OpenCode, Copilot, Cline, Kiro and any agent that accepts Markdown instructions all work. Skills are plain Markdown.',
+    name: '其他工具',
+    intro: 'Windsurf、OpenCode、Copilot、Cline、Kiro 及任何支持 Markdown 指令的智能体均可使用。所有技能均为纯 Markdown。',
     steps: [
-      { label: 'Universal - any of 70+ agents', cmd: INSTALL_CMD, prompt: '$' },
+      { label: '通用安装 —— 支持 70+ 智能体', cmd: INSTALL_CMD, prompt: '$' },
     ],
-    note: 'The open skills CLI installs into 70+ agents. Or copy any SKILL.md into your rules/system prompt.',
+    note: '开源的 skills CLI 可自动安装至 70+ 种智能体；你也可以直接将任意 SKILL.md 复制到自己的规则或系统提示词中。',
     docHref: `${REPO_URL}/blob/main/docs/getting-started.md`,
   },
 ];
@@ -60,54 +61,54 @@ const platforms = [
 const first10 = [
   {
     n: '1',
-    t: 'Install the pack',
-    d: 'One command drops all 24 skills into your agent. Nothing to configure - the meta-skill routes work to the right one.',
+    t: '安装技能包',
+    d: `一行命令即可将全部 ${totalSkills} 个技能装入你的智能体。无需额外配置 —— 元技能会自动把任务路由到对应技能。`,
   },
   {
     n: '2',
-    t: 'Start with a spec',
-    d: 'Run /spec (or ask your agent to “follow spec-driven-development”). It writes a short PRD before any code - the single highest-leverage habit.',
+    t: '从规格说明开始',
+    d: '运行 /spec（或要求智能体“遵循 spec-driven-development”）。它会在写代码前先输出一份简明 PRD —— 这是杠杆率最高的工程习惯。',
   },
   {
     n: '3',
-    t: 'Build test-first',
-    d: '/build works in thin vertical slices; /test enforces red-green-refactor. Every slice is committed and verified individually.',
+    t: '测试驱动构建',
+    d: '/build 按纵向薄切片推进实现；/test 强制执行红-绿-重构循环。每个切片都会独立提交并完成验证。',
   },
   {
     n: '4',
-    t: 'Review before merge',
-    d: '/review runs a five-axis quality gate. /ship fans out to specialist personas and returns a go / no-go.',
+    t: '合并前严格评审',
+    d: '/review 执行五维质量门禁审查；/ship 并行调度多位专家角色，最终给出放行或拦截决策。',
   },
 ];
 ---
 
 <Base
-  title="Getting started - agent-skills"
-  description="Install agent-skills into Claude Code, Codex, Cursor, and 70+ other agents. One command, then your first 10 minutes."
+  title="快速开始 - agent-skills"
+  description="将 agent-skills 安装到 Claude Code、Codex、Cursor 及 70+ 其他智能体。一条命令安装，快速开启最初 10 分钟体验。"
 >
   <div class="doc-hero">
     <div class="grid-bg"></div>
     <div class="container doc-hero-inner">
-      <span class="eyebrow">Documentation</span>
-      <h1 class="doc-h1">Get started in under a minute</h1>
+      <span class="eyebrow">文档</span>
+      <h1 class="doc-h1">不到一分钟即可上手</h1>
       <p class="doc-lede">
-        The fastest path works with any agent - one command via the open
-        <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a>,
-        which installs into 70+ tools. Prefer a native integration? Pick your tool below.
+        最快的接入方式适用于任何智能体 —— 通过开源的
+        <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a>
+        一键安装，支持 70+ 工具。更偏好原生集成？请在下方选择你的工具。
       </p>
       <div class="doc-hero-cmd">
-        <CopyCommand command={INSTALL_CMD} size="lg" label="Fastest path - any agent" />
-        <CopyCommand command={`${INSTALL_CMD} --list`} size="sm" label="Browse before installing" />
+        <CopyCommand command={INSTALL_CMD} size="lg" label="最快方式 —— 任意智能体" />
+        <CopyCommand command={`${INSTALL_CMD} --list`} size="sm" label="安装前先预览技能列表" />
       </div>
     </div>
   </div>
 
   <section class="container doc-section">
-    <h2 class="doc-h2">Native setup by tool</h2>
-    <p class="doc-p">Each tool has a first-class path. Tabs below cover the most common ones.</p>
+    <h2 class="doc-h2">按工具原生安装</h2>
+    <p class="doc-p">每个主流工具都提供一等原生接入路径，下方标签页涵盖最常用的配置方式。</p>
 
     <div class="tabs" data-tabs>
-      <div class="tab-list" role="tablist" aria-label="Platform">
+      <div class="tab-list" role="tablist" aria-label="选择平台">
         {platforms.map((p, i) => (
           <button
             class:list={['tab', { active: i === 0 }]}
@@ -135,7 +136,7 @@ const first10 = [
           </div>
           {p.note && <p class="panel-note">{p.note}</p>}
           <a href={p.docHref} target="_blank" rel="noopener" class="panel-doclink">
-            Full {p.name} guide
+            查看完整 {p.name} 指南
             <svg viewBox="0 0 16 16" fill="none"><path d="M5 3.5h7.5V11M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -144,10 +145,10 @@ const first10 = [
   </section>
 
   <section class="container doc-section">
-    <h2 class="doc-h2">Your first 10 minutes</h2>
+    <h2 class="doc-h2">上手前 10 分钟</h2>
     <p class="doc-p">
-      Don’t load all {totalSkills} skills at once - it wastes context. Follow the lifecycle and
-      the right skills activate as you go.
+      不要一次性加载全部 {totalSkills} 个技能 —— 这会浪费上下文窗口。沿着研发生命周期推进，
+      对应技能会在需要时自动激活。
     </p>
     <ol class="first10">
       {first10.map((s) => (
@@ -164,25 +165,25 @@ const first10 = [
 
   <section class="container doc-section">
     <div class="next-cards">
-      <a href="/tutorials/" class="card next-card">
-        <h3>Run a tutorial →</h3>
-        <p>Ship a new app, add a feature, or build a loop, step by step with your agent.</p>
+      <a href={withBase('/tutorials/')} class="card next-card">
+        <h3>实战教程 →</h3>
+        <p>手把手带你的智能体上线新应用、开发新功能或搭建循环工程。</p>
       </a>
-      <a href="/skills/" class="card next-card">
-        <h3>Browse the catalog →</h3>
-        <p>All {totalSkills} skills, searchable and filterable by phase.</p>
+      <a href={withBase('/skills/')} class="card next-card">
+        <h3>浏览技能目录 →</h3>
+        <p>全部 {totalSkills} 个技能，支持按阶段筛选与关键词搜索。</p>
       </a>
-      <a href="/lifecycle/" class="card next-card">
-        <h3>Learn the lifecycle →</h3>
-        <p>How the eight commands map to Define → Ship.</p>
+      <a href={withBase('/lifecycle/')} class="card next-card">
+        <h3>了解生命周期 →</h3>
+        <p>八个核心指令如何串联从 Define 到 Ship 的完整流程。</p>
       </a>
-      <a href="/loops/" class="card next-card">
-        <h3>Loop engineering →</h3>
-        <p>Using the skills inside loops and software factories, and where the human stays.</p>
+      <a href={withBase('/loops/')} class="card next-card">
+        <h3>循环工程 →</h3>
+        <p>如何在自动化循环与软件工厂中运用技能，以及人类把关的位置。</p>
       </a>
-      <a href="/compare/" class="card next-card">
-        <h3>How it compares →</h3>
-        <p>Honest positioning vs Superpowers and Matt Pocock’s skills.</p>
+      <a href={withBase('/compare/')} class="card next-card">
+        <h3>横向对比 →</h3>
+        <p>与 Superpowers 及 Matt Pocock 技能库的客观定位对比。</p>
       </a>
     </div>
   </section>

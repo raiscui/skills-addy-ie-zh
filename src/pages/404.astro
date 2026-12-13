@@ -1,19 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../utils/url';
 ---
 
-<Base title="404 - agent-skills" noindex={true}>
+<Base title="404 页面未找到 - agent-skills" noindex={true}>
   <section class="nf">
     <div class="grid-bg"></div>
     <div class="container nf-inner">
       <span class="nf-code mono">404</span>
-      <h1 class="nf-title">This page took the shortest path - and skipped a step.</h1>
+      <h1 class="nf-title">这个页面走了“最短路径” —— 结果跳过了一步。</h1>
       <p class="nf-sub">
-        The page you’re after doesn’t exist. Try the catalog or head back home.
+        你访问的页面不存在。不妨去浏览技能库，或者先回到首页。
       </p>
       <div class="nf-cta">
-        <a href="/" class="btn btn-primary">Back home</a>
-        <a href="/skills/" class="btn btn-secondary">Browse skills</a>
+        <a href={withBase('/')} class="btn btn-primary">返回首页</a>
+        <a href={withBase('/skills/')} class="btn btn-secondary">浏览技能库</a>
       </div>
     </div>
   </section>

@@ -93,21 +93,21 @@ function deckHTML(deck) {
       (s, i) =>
         `<section class="slide" data-i="${i}">${slideHTML(s, deck.accent)}
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">${esc(deck.title)}</span>
-            <span class="bf-page">${i + 1} / ${deck.slides.length}</span>
+            <span class="bf-page">第 ${i + 1} / ${deck.slides.length} 页</span>
           </footer>
         </section>`,
     )
     .join('\n');
 
   return `<!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(deck.title)} - ${esc(deck.subtitle)}</title>
-<meta name="description" content="${esc(deck.subtitle)}. A shareable deck from skills.addy.ie."/>
+<meta name="description" content="${esc(deck.subtitle)}。来自 skills.addy.ie 的可分享演示文稿。"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -116,7 +116,7 @@ function deckHTML(deck) {
     --accent:${deck.accent};
     --bg:#000;--surface:#0e0e0e;--border:#2e2e2e;--hair:#1f1f1f;
     --fg:#ededed;--bright:#fff;--muted:#a1a1a1;--dim:#7d7d7d;--faint:#565656;
-    --sans:'Geist','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+    --sans:'Geist','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -140,16 +140,16 @@ function deckHTML(deck) {
   h1{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin-top:1rem;
      background:linear-gradient(180deg,#fff,#bcbcbc);-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(1.55rem,6.6vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:.9rem;color:var(--bright)}
-  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:15ch}
-  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:42ch}
+  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:26ch}
+  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:52ch}
   .foot-note{margin-top:1.7rem;font-size:.95rem;color:var(--dim)}
   .s-bullets ul{margin-top:1.6rem;list-style:none;display:flex;flex-direction:column;gap:1rem}
-  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:46ch}
+  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:54ch}
   .s-bullets li::before{content:'';position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:3px;
     background:var(--accent);box-shadow:0 0 12px var(--accent)}
   .img-wrap{margin-top:1.2rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#000;display:flex}
   .img-wrap img,.img-wrap svg{display:block;width:100%;height:auto}
-  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:60ch}
+  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:68ch}
   .cmd{margin-top:1.5rem;display:block;font-family:var(--mono);font-size:clamp(.95rem,4vw,1.35rem);color:var(--fg);
     background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;white-space:nowrap}
   .cmd .prompt{color:var(--accent);margin-right:.6rem}
@@ -159,11 +159,11 @@ function deckHTML(deck) {
   .s-commands .cmd-cell{font-family:var(--mono);color:var(--accent);width:30%;white-space:nowrap}
   .s-commands .dim{color:var(--faint);text-align:right;font-size:.88em}
   .s-cta{text-align:center;align-items:center;display:flex;flex-direction:column}
-  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:20ch}
+  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:30ch}
   .links{margin-top:1.6rem;display:flex;gap:1rem;font-family:var(--mono);font-size:.85rem;color:var(--dim);flex-wrap:wrap;justify-content:center}
   .brand-foot{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;
     gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);z-index:1}
-  .bf-brand{color:var(--muted)}.bf-dim{color:var(--faint)}.bf-mid{display:none}
+  .bf-brand{color:var(--muted);text-decoration:none;transition:color .15s}.bf-brand:hover{color:#fff}.bf-dim{color:var(--faint)}.bf-back{color:var(--dim)}.bf-mid{display:none}
   .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;z-index:20}
   .nav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:20}
   .nav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(14,14,14,.85);
@@ -207,13 +207,16 @@ function deckHTML(deck) {
     .links{margin-top:3.6cqh;gap:3cqh;font-size:2.2cqh}
     .brand-foot{left:7cqw;right:7cqw;bottom:4.2cqh;font-size:1.8cqh}
     .bf-mid{display:block}
+    .hint{display:flex;align-items:center;padding:0 12px;height:44px;border-radius:10px;border:1px solid var(--hair);
+      background:rgba(14,14,14,.75);font-family:var(--mono);font-size:11px;color:var(--dim);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
     .rotate-hint{display:none}
   }
 
   @media print{
     @page{size:1280px 720px;margin:0}
     body{overflow:visible}.stage{position:static;padding:0;display:block}
-    .progress,.nav,.hint,.rotate-hint{display:none}
+    .progress,.nav,.hint,.rotate-hint,.bf-back{display:none}
     .slide{display:flex!important;width:1280px;height:720px;min-height:0;aspect-ratio:auto;max-height:none;
       border-radius:0;page-break-after:always;border:0;container-type:size;padding:6.4cqh 7cqw;justify-content:center}
     .bf-mid{display:block}
@@ -222,13 +225,14 @@ function deckHTML(deck) {
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <div class="rotate-hint"><b>Best on desktop</b> · rotate to landscape for the full slide view</div>
+  <div class="rotate-hint"><b>桌面端观看最佳</b> · 建议横屏以获得完整幻灯片视图</div>
   <div class="stage">
     ${slides}
   </div>
   <div class="nav">
-    <button id="prev" aria-label="Previous slide">‹</button>
-    <button id="next" aria-label="Next slide">›</button>
+    <span class="hint">← / → 翻页 · F 全屏 · P 打印</span>
+    <button id="prev" aria-label="上一页" title="上一页 (←)">‹</button>
+    <button id="next" aria-label="下一页" title="下一页 (→)">›</button>
   </div>
 <script>
   const slides=[...document.querySelectorAll('.slide')];

@@ -5,6 +5,7 @@ import Lifecycle from '../components/Lifecycle.astro';
 import SkillCard from '../components/SkillCard.astro';
 import { featuredSkills, totalSkills, INSTALL_CMD, REPO_URL } from '../data/skills';
 import { commands, personas } from '../data/agents';
+import { withBase } from '../utils/url';
 
 const compatible = [
   'Claude Code', 'Codex', 'Cursor', 'Copilot', 'Windsurf',
@@ -13,27 +14,27 @@ const compatible = [
 
 const pillars = [
   {
-    tag: 'Anti-rationalization',
-    title: 'Agents stop talking their way out of the work',
-    body: 'Every skill ships a table of the exact excuses an agent makes to skip a step - “I’ll add tests later,” “this is too simple to spec” - each one rebutted inline. The shortcut is closed before it’s taken.',
+    tag: '防合理化机制',
+    title: '让智能体不再找借口跳过关键步骤',
+    body: '每个技能都内置了常见借口与反驳对照表 —— 比如“测试之后再补”、“这太简单不用写规格说明” —— 在偷懒发生之前就封死捷径。',
     icon: 'shield',
   },
   {
-    tag: 'Verification gates',
-    title: 'Evidence, not “seems right”',
-    body: 'Each skill ends with exit criteria: tests passing, build output, real runtime data. Nothing is “done” on vibes. Verification is the whole point, not a nicety bolted on at the end.',
+    tag: '验证门禁',
+    title: '用实证说话，而不是“看起来没问题”',
+    body: '每个技能都以明确的退出条件收尾：测试通过、构建输出、真实运行时数据。不凭感觉判定“完成”，验证本身就是核心，而非事后点缀。',
     icon: 'check',
   },
   {
-    tag: 'Parallel personas',
-    title: 'A review panel on every ship',
-    body: '/ship fans out to a code-reviewer, security-auditor, test-engineer and web-performance-auditor in parallel, then merges their findings into a single go / no-go decision.',
+    tag: '并行专家评审',
+    title: '每次上线前都经过多角色专家会审',
+    body: '/ship 会并行调度 code-reviewer、security-auditor、test-engineer 和 web-performance-auditor，并将各方结论汇总为单一的上线/拦截决策。',
     icon: 'users',
   },
   {
-    tag: 'In-repo evals',
-    title: 'The skills are measured, not asserted',
-    body: 'A three-tier eval framework checks structure, routing (no two skills collide on the words users say), and real execution traces - some of it in CI. The catalog is held to its own standard.',
+    tag: '仓内评测',
+    title: '技能效果经过量化评测，而非口头宣称',
+    body: '三层评测框架持续检验结构规范、路由准确性（确保不同技能不会在用户触发词上冲突）以及真实执行轨迹，部分评测已在 CI 中自动运行。',
     icon: 'gauge',
   },
 ];
@@ -53,7 +54,10 @@ function iconSvg(name: string): string {
 }
 ---
 
-<Base>
+<Base
+  title="agent-skills - 面向 AI 编程智能体的生产级工程技能库"
+  description={`将资深工程师的实战工作流、质量门禁与工程判断编码为可复用技能，覆盖完整软件生命周期。${totalSkills} 个技能兼容 Claude Code、Codex、Cursor 及 70+ 主流智能体。`}
+>
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="grid-bg"></div>
@@ -61,21 +65,20 @@ function iconSvg(name: string): string {
     <div class="container hero-inner">
       <a href={REPO_URL} target="_blank" rel="noopener" class="hero-badge">
         <span class="dot"></span>
-        <span>Trending on GitHub</span>
+        <span>GitHub 热门项目</span>
         <span class="hero-badge-sep">·</span>
-        <span class="text-muted">{totalSkills} skills, MIT licensed</span>
+        <span class="text-muted">{totalSkills} 个技能 · MIT 协议</span>
         <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M5 3.5h7.5V11M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
 
       <h1 class="hero-title">
-        Production-grade skills<br />
-        for AI coding agents.
+        面向 AI 编程智能体的<br />
+        生产级工程技能库。
       </h1>
 
       <p class="hero-sub">
-        Encode the workflows, quality gates, and judgment senior engineers bring to
-        production - packaged so your agent follows them consistently across every
-        phase, from first idea to live deploy.
+        将资深工程师带入生产环境的标准工作流、质量门禁与工程判断编码封装，
+        让你的智能体从最初构想到线上部署，在每个阶段始终保持一致的高水准。
       </p>
 
       <div class="hero-cmd">
@@ -83,15 +86,16 @@ function iconSvg(name: string): string {
       </div>
 
       <div class="hero-cta">
-        <a href="/docs/getting-started/" class="btn btn-primary">
-          Get started
+        <a href={withBase('/docs/getting-started/')} class="btn btn-primary">
+          立即开始
           <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="/skills/" class="btn btn-secondary">Browse the {totalSkills} skills</a>
+        <a href={withBase('/skills/')} class="btn btn-secondary">浏览全部 {totalSkills} 个技能</a>
+        <a href={withBase('/quick-guide.html')} class="btn btn-secondary">一页快速指南</a>
       </div>
 
       <div class="hero-compat">
-        <span class="hero-compat-label">Works with 70+ agents</span>
+        <span class="hero-compat-label">兼容 70+ 主流智能体</span>
         <div class="hero-compat-list">
           {compatible.map((c) => <span class="hero-compat-item">{c}</span>)}
         </div>
@@ -103,12 +107,11 @@ function iconSvg(name: string): string {
   <section class="section lifecycle-section">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-num">01</span> The lifecycle</span>
-        <h2 class="section-title">One command per phase. Skills load automatically.</h2>
+        <span class="eyebrow"><span class="eyebrow-num">01</span> 开发生命周期</span>
+        <h2 class="section-title">每个阶段一个指令，技能自动按需加载。</h2>
         <p class="section-lede">
-          Eight slash commands map to the way software actually gets built. Each one
-          activates the right skills for the moment - designing an API pulls in
-          contract-first design, building UI pulls in accessibility, and so on.
+          八个斜杠指令贴合真实的软件研发流程。每个指令都会自动激活当前所需的技能：
+          设计 API 时引入契约优先设计，构建 UI 时引入无障碍规范，依此类推。
         </p>
       </div>
 
@@ -118,7 +121,7 @@ function iconSvg(name: string): string {
 
       <div class="cmd-table reveal">
         {commands.map((c) => (
-          <a href="/lifecycle/" class="cmd-row">
+          <a href={withBase('/lifecycle/')} class="cmd-row">
             <code class="cmd-row-cmd">{c.cmd}</code>
             <span class="cmd-row-doing">{c.doing}</span>
             <span class="cmd-row-principle">{c.principle}</span>
@@ -135,15 +138,15 @@ function iconSvg(name: string): string {
     <div class="container">
       <div class="sec-head sec-head-row reveal">
         <div>
-          <span class="eyebrow"><span class="eyebrow-num">02</span> The catalog</span>
-          <h2 class="section-title">{totalSkills} skills spanning the whole SDLC</h2>
+          <span class="eyebrow"><span class="eyebrow-num">02</span> 技能目录</span>
+          <h2 class="section-title">覆盖完整研发周期的 {totalSkills} 个技能</h2>
           <p class="section-lede">
-            Not prompts - structured workflows with steps, checkpoints, and exit
-            criteria. Reach for one directly, or let the meta-skill route you.
+            不只是提示词，而是包含步骤、检查点和退出条件的结构化工作流。
+            既可直接调用，也可交给元技能自动路由。
           </p>
         </div>
-        <a href="/skills/" class="btn btn-secondary sec-head-cta">
-          View all skills
+        <a href={withBase('/skills/')} class="btn btn-secondary sec-head-cta">
+          查看全部技能
           <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -160,11 +163,11 @@ function iconSvg(name: string): string {
   <section class="section">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-num">03</span> Why it works</span>
-        <h2 class="section-title">AI agents default to the shortest path.<br />These skills close the shortcut.</h2>
+        <span class="eyebrow"><span class="eyebrow-num">03</span> 为什么有效</span>
+        <h2 class="section-title">AI 智能体默认会走最短路径，<br />这些技能负责封死偷懒捷径。</h2>
         <p class="section-lede">
-          Left alone, agents skip specs, tests, and reviews - the practices that make
-          software reliable. Four mechanisms hold the line.
+          如果放任不管，智能体往往会跳过规格说明、测试和评审 —— 而这些正是软件可靠性的根基。
+          以下四重机制守住工程底线。
         </p>
       </div>
 
@@ -188,15 +191,14 @@ function iconSvg(name: string): string {
     <div class="container">
       <div class="personas-layout">
         <div class="personas-copy reveal">
-          <span class="eyebrow"><span class="eyebrow-num">04</span> Specialist review</span>
-          <h2 class="section-title">Ship past a panel, not a rubber stamp</h2>
+          <span class="eyebrow"><span class="eyebrow-num">04</span> 多角色专家评审</span>
+          <h2 class="section-title">通过专家组会审上线，而非走过场</h2>
           <p class="section-lede">
-            <code class="inline-cmd">/ship</code> runs a pre-launch checklist and fans
-            out to four specialist personas in parallel. Each brings a different
-            perspective; their findings merge into one honest go / no-go.
+            <code class="inline-cmd">/ship</code> 会执行上线前检查清单，并并行调度四位不同专业视角的专家角色，
+            将各自发现汇总为一份客观的放行/拦截结论。
           </p>
-          <a href="/skills/shipping-and-launch/" class="btn btn-secondary personas-cta">
-            See the /ship flow
+          <a href={withBase('/skills/shipping-and-launch/')} class="btn btn-secondary personas-cta">
+            查看 /ship 流程
             <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -204,7 +206,7 @@ function iconSvg(name: string): string {
           {personas.map((p, i) => (
             <div class="card persona-card" style={`--i:${i}`}>
               <div class="persona-head">
-                <span class="persona-avatar" aria-hidden="true">{p.role.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+                <span class="persona-avatar" aria-hidden="true">{p.name.split('-').map((w) => w[0]?.toUpperCase()).slice(0, 2).join('')}</span>
                 <div>
                   <h3 class="persona-name mono">{p.name}</h3>
                   <span class="persona-role">{p.role}</span>
@@ -224,16 +226,16 @@ function iconSvg(name: string): string {
   <section class="section final-cta">
     <div class="hero-glow final-glow" aria-hidden="true"></div>
     <div class="container final-inner reveal">
-      <h2 class="final-title">Give your agent a senior engineer’s instincts.</h2>
-      <p class="final-sub">One command installs all {totalSkills} skills into 70+ agents.</p>
+      <h2 class="final-title">赋予你的智能体资深工程师般的工程直觉。</h2>
+      <p class="final-sub">一行命令，将全部 {totalSkills} 个技能安装至 70+ 智能体。</p>
       <div class="final-cmd">
         <CopyCommand command={INSTALL_CMD} size="lg" />
       </div>
       <div class="final-links">
-        <a href="/docs/getting-started/" class="btn btn-primary">Get started</a>
+        <a href={withBase('/docs/getting-started/')} class="btn btn-primary">立即开始</a>
         <a href={REPO_URL} target="_blank" rel="noopener" class="btn btn-secondary">
           <svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          Star on GitHub
+          在 GitHub 点亮 Star
         </a>
       </div>
     </div>

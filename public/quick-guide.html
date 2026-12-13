@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Skills 一页快速使用指南 · 26 个工程技能速查</title>
+  <meta name="description" content="一页讲清 addyosmani/agent-skills 怎么装、什么时候用什么命令、26 个工程 Skill 速查、5 个评审角色与 7 份检查清单。" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fcfbf8;
+      --paper-2: #efeae0;
+      --ink: #171614;
+      --ink-2: #4a463f;
+      --ink-3: #767065;
+      --line: #e2dbd0;
+      --line-strong: #cbc2b3;
+      --code-bg: #161618;
+      --code-fg: #f3f1ea;
+      --accent: #b83b22;
+      --accent-soft: #f8e9e4;
+      --good: #1f6f4a;
+      --good-soft: #e6f4ec;
+
+      --c-meta: #52525b;
+      --c-define: #b45309;
+      --c-plan: #0f766e;
+      --c-build: #1d4ed8;
+      --c-verify: #15803d;
+      --c-review: #b91c1c;
+      --c-ship: #4338ca;
+
+      --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", ui-monospace, monospace;
+      --r: 10px;
+      --shadow: 0 1px 2px rgba(23, 22, 20, 0.05), 0 8px 24px rgba(23, 22, 20, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 420px at 85% -10%, rgba(184, 59, 34, 0.06), transparent 60%),
+        radial-gradient(900px 380px at 10% 0%, rgba(29, 78, 216, 0.05), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, pre, kbd { font-family: var(--mono); }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pills a {
+      font-size: 13px;
+      color: var(--ink-2);
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pills a:hover {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+    .nav-pills a.ext {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 38px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .hero-lead {
+      max-width: 780px;
+      font-size: 17px;
+      color: var(--ink-2);
+      margin: 0 0 22px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* Before / After strip */
+    .compare-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .strip-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px 18px;
+    }
+    .strip-card.bad { border-left: 4px solid var(--accent); }
+    .strip-card.good { border-left: 4px solid var(--good); }
+    .strip-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .strip-card.bad .strip-title { color: var(--accent); }
+    .strip-card.good .strip-title { color: var(--good); }
+    .strip-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .strip-card li + li { margin-top: 4px; }
+
+    /* Sections */
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: 0; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      font-size: 13.5px;
+      color: var(--ink-3);
+    }
+
+    /* Install Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-2);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .install-panel {
+      display: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .install-panel.active { display: block; }
+    .panel-note {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 0 0 12px;
+    }
+    .cmd-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 8px;
+      padding: 13px 82px 13px 15px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .cmd-box + .cmd-box { margin-top: 10px; }
+    .copy-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f1ea;
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .copy-btn.done { background: var(--good); border-color: var(--good); color: #fff; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+    .mini-card strong { display: block; margin-bottom: 3px; font-size: 13.5px; }
+    .mini-card code {
+      font-size: 11.5px;
+      background: rgba(0,0,0,0.06);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Flow 6 steps + 4 tools */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .flow-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 13px 12px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .flow-step {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+    .flow-cmd {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .flow-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .flow-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .extra-cmds {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .extra-card {
+      background: var(--paper);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r);
+      padding: 12px 13px;
+    }
+    .extra-card .flow-cmd { color: var(--ink); font-size: 14px; }
+    .callout {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .callout strong { color: var(--ink); }
+    .callout code {
+      background: rgba(0,0,0,0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    /* Interactive Scenario Picker */
+    .scenario-wrap {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .scenario-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .sc-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sc-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .sc-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sc-result {
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sc-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .sc-chip {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .sc-arrow { color: var(--ink-3); font-size: 12px; }
+    .sc-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sc-skills span {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    /* 26 Skills Catalog */
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .phase-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pf-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pf-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .search-input {
+      min-width: 240px;
+      flex: 0 1 280px;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .search-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .skill-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .skill-card:hover { border-color: var(--line-strong); }
+    .skill-card.hidden { display: none; }
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .skill-name {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .phase-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .p-meta { background: var(--c-meta); }
+    .p-define { background: var(--c-define); }
+    .p-plan { background: var(--c-plan); }
+    .p-build { background: var(--c-build); }
+    .p-verify { background: var(--c-verify); }
+    .p-review { background: var(--c-review); }
+    .p-ship { background: var(--c-ship); }
+
+    .skill-what {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+    .skill-when {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin: 0;
+    }
+    .skill-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .skill-cmd {
+      font-family: var(--mono);
+      color: var(--ink-2);
+    }
+    .mini-copy {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .mini-copy:hover { border-color: var(--ink); color: var(--ink); }
+    .mini-copy.done { background: var(--good); border-color: var(--good); color: #fff; }
+
+    /* Personas & Checklists */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .panel-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel-box h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .item-row {
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13.5px;
+    }
+    .item-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .item-row code {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .item-role {
+      font-size: 12px;
+      color: var(--accent);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .item-desc {
+      color: var(--ink-2);
+      margin-top: 2px;
+      font-size: 13px;
+    }
+
+    /* 4 Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tip-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 14px 15px;
+    }
+    .tip-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .tip-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    footer {
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 960px) {
+      .flow-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .extra-cmds, .tips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sc-result, .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compare-strip, .mini-grid, .skills-grid, .flow-row, .extra-cmds, .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media print {
+      .topbar, .copy-btn, .mini-copy, .scenario-btns, .catalog-controls { display: none !important; }
+      body { background: #fff; font-size: 12px; }
+      .skill-card.hidden { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">QUICK GUIDE</span>
+        <span>Agent Skills 一页速查指南</span>
+      </div>
+      <nav class="nav-pills" aria-label="页面导航">
+        <a href="#install">1分钟安装</a>
+        <a href="#commands">10个命令</a>
+        <a href="#scenarios">场景速配</a>
+        <a href="#catalog">26个技能</a>
+        <a href="#panels">角色与清单</a>
+        <a href="./" class="ext">完整中文文档站 →</a>
+        <a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener" class="ext">GitHub 原仓 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="kicker">addyosmani/agent-skills · 极简实战手册</div>
+      <h1>把“资深工程师的研发纪律”装进你的 AI 编程助手</h1>
+      <p class="hero-lead">
+        AI 写代码默认走最短路径：跳过规格直接写、不写测试、改动巨大、只说“看起来没问题”。
+        <strong>agent-skills</strong> 把需求澄清、小步迭代、TDD 测试、安全/性能/无障碍审查与发布检查打包成标准工作流，装一次即可在 Claude Code、Codex、Cursor、Antigravity 等 70+ 工具中复用。
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">26</div>
+          <div class="stat-label">完整工程 Skills（覆盖 7 个研发阶段）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10</div>
+          <div class="stat-label">斜杠命令（6 条主线 + 4 项专项审计）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-label">专家评审角色（并行审查合并决策）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div class="stat-label">可按需加载的参考检查清单</div>
+        </div>
+      </div>
+
+      <div class="compare-strip">
+        <div class="strip-card bad">
+          <div class="strip-title">✕ 没有 Skill 时，AI 常见偷懒行为</div>
+          <ul>
+            <li>需求还没问清，直接一次吐出上千行难改的原型代码</li>
+            <li>遇到报错就注释测试、加 <code>@ts-ignore</code> 或绕过 lint 凑成绿色</li>
+            <li>自己说“应该没问题”，没有测试日志或运行截图作证</li>
+          </ul>
+        </div>
+        <div class="strip-card good">
+          <div class="strip-title">✓ 启用 Skill 后，AI 的固定交付标准</div>
+          <ul>
+            <li>先出规格与任务拆解，再按“小步垂直切片 + 测试先行”逐步提交</li>
+            <li>自带“反借口清单”，堵死 AI“以后再补测试”的常见托词</li>
+            <li>每个 Skill 结束前必须拿出可验证证据（单测通过 / 构建输出 / 实测数据）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: INSTALL -->
+    <section id="install">
+      <div class="sec-head">
+        <div><span class="sec-num">01</span><h2 style="display:inline;">1 分钟安装：选你正在用的工具</h2></div>
+        <div class="sec-sub">全套仅由 Markdown 组成，支持整包安装或按需挑几个安装</div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="universal">通用一键 (70+ 工具)</button>
+        <button class="tab-btn" data-tab="claude">Claude Code</button>
+        <button class="tab-btn" data-tab="codex">Codex</button>
+        <button class="tab-btn" data-tab="antigravity">Antigravity</button>
+        <button class="tab-btn" data-tab="gemini">Gemini CLI</button>
+        <button class="tab-btn" data-tab="others">Cursor / Windsurf / Copilot / Kiro</button>
+      </div>
+
+      <div class="install-panel active" data-panel="universal">
+        <p class="panel-note">最推荐的方式：通过开放的 <code>skills</code> CLI 一行命令自动识别并装入 Claude Code、Cursor、Codex、Copilot、Cline 等 70+ 宿主。</p>
+        <div class="cmd-box">npx skills add addyosmani/agent-skills<button class="copy-btn" data-copy="npx skills add addyosmani/agent-skills">复制</button></div>
+        <div class="cmd-box">npx skills add addyosmani/agent-skills --list<button class="copy-btn" data-copy="npx skills add addyosmani/agent-skills --list">复制</button></div>
+        <div class="cmd-box">npx skills add addyosmani/agent-skills --skill code-review-and-quality<button class="copy-btn" data-copy="npx skills add addyosmani/agent-skills --skill code-review-and-quality">复制</button></div>
+      </div>
+
+      <div class="install-panel" data-panel="claude">
+        <p class="panel-note">官方推荐的完整插件模式：自带 10 个斜杠命令、5 个评审角色和防偷懒 hooks。若遇到 SSH 权限报错，改用第二段的 HTTPS 地址。</p>
+        <div class="cmd-box">/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills<button class="copy-btn" data-copy="/plugin marketplace add addyosmani/agent-skills&#10;/plugin install agent-skills@addy-agent-skills">复制</button></div>
+        <div class="cmd-box">/plugin marketplace add https://github.com/addyosmani/agent-skills.git
+/plugin install agent-skills@addy-agent-skills<button class="copy-btn" data-copy="/plugin marketplace add https://github.com/addyosmani/agent-skills.git&#10;/plugin install agent-skills@addy-agent-skills">复制</button></div>
+      </div>
+
+      <div class="install-panel" data-panel="codex">
+        <p class="panel-note">Codex CLI v0.122+ 原生插件支持。安装后在对话里用 <code>@</code> 点名调用（例如 <code>@spec-driven-development</code>）。</p>
+        <div class="cmd-box">codex plugin marketplace add addyosmani/agent-skills
+codex plugin add agent-skills@agent-skills<button class="copy-btn" data-copy="codex plugin marketplace add addyosmani/agent-skills&#10;codex plugin add agent-skills@agent-skills">复制</button></div>
+      </div>
+
+      <div class="install-panel" data-panel="antigravity">
+        <p class="panel-note">作为 Antigravity 原生插件安装即可使用全部 Skill 与专家评审 Subagent。若部分版本命令菜单未显示封装命令，直接点名对应的 Skill 名称即可触发。</p>
+        <div class="cmd-box">agy plugin install https://github.com/addyosmani/agent-skills.git<button class="copy-btn" data-copy="agy plugin install https://github.com/addyosmani/agent-skills.git">复制</button></div>
+      </div>
+
+      <div class="install-panel" data-panel="gemini">
+        <p class="panel-note">安装为 Gemini CLI 原生 Skills 实现自动发现，或引用其中的指令到 <code>GEMINI.md</code>。</p>
+        <div class="cmd-box">gemini skills install https://github.com/addyosmani/agent-skills.git --path skills<button class="copy-btn" data-copy="gemini skills install https://github.com/addyosmani/agent-skills.git --path skills">复制</button></div>
+      </div>
+
+      <div class="install-panel" data-panel="others">
+        <p class="panel-note">支持手动配置或原生目录发现的工具对应位置（先执行一次 <code>npx skills add addyosmani/agent-skills</code> 通常也可自动写入）：</p>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <strong>Cursor</strong>
+            完整 Skill 放项目 <code>.cursor/skills/</code>，短规则放 <code>.cursor/rules/*.mdc</code>。
+          </div>
+          <div class="mini-card">
+            <strong>Command Code</strong>
+            执行 <code>cmd skills add addyosmani/agent-skills</code>，安装后直接在 TUI 输 <code>/skill-name</code>。
+          </div>
+          <div class="mini-card">
+            <strong>OpenCode</strong>
+            复制到 <code>.opencode/skills/</code> 或 <code>~/.config/opencode/skills/</code>。
+          </div>
+          <div class="mini-card">
+            <strong>GitHub Copilot</strong>
+            把 <code>agents/</code> 角色与核心技能写入 <code>.github/copilot-instructions.md</code>，或用 <code>copilot</code> CLI 装插件。
+          </div>
+          <div class="mini-card">
+            <strong>Windsurf</strong>
+            将需要用到的 Skill 内容加入 Windsurf 规则配置中引用。
+          </div>
+          <div class="mini-card">
+            <strong>Kiro IDE &amp; CLI</strong>
+            Skill 放到项目或全局 <code>.kiro/skills/</code> 目录，或使用 <code>AGENTS.md</code>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 10 COMMANDS -->
+    <section id="commands">
+      <div class="sec-head">
+        <div><span class="sec-num">02</span><h2 style="display:inline;">日常怎么用：6 步主流程 + 4 个专项命令</h2></div>
+        <div class="sec-sub">不用背 26 个名字，记住下面 10 个入口命令就够了</div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-card">
+          <div class="flow-step">STEP 1 · DEFINE</div>
+          <div class="flow-cmd">/spec</div>
+          <div class="flow-title">先定需求</div>
+          <div class="flow-desc">先写精简 PRD（目标、命令、结构、边界），写明不做什么再动代码。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">STEP 2 · PLAN</div>
+          <div class="flow-cmd">/plan</div>
+          <div class="flow-title">拆分任务</div>
+          <div class="flow-desc">把规格拆成小而独立、有明确验收标准的原子任务清单。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">STEP 3 · BUILD</div>
+          <div class="flow-cmd">/build</div>
+          <div class="flow-title">小步实现</div>
+          <div class="flow-desc">一次只做一片端到端切片，配合 TDD 测试与高频小提交。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">STEP 4 · VERIFY</div>
+          <div class="flow-cmd">/test</div>
+          <div class="flow-title">验证修错</div>
+          <div class="flow-desc">跑通单测/集成/真浏览器核验，出错按 5 步法根治，不猜着改。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">STEP 5 · REVIEW</div>
+          <div class="flow-cmd">/review</div>
+          <div class="flow-title">合前评审</div>
+          <div class="flow-desc">按“资深工程师是否批准”5 轴审 diff，标注阻塞项与小建议。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">STEP 6 · SHIP</div>
+          <div class="flow-cmd">/ship</div>
+          <div class="flow-title">上线把关</div>
+          <div class="flow-desc">并发派 4 位专家评审（代码/安全/测试/性能），汇总单一 Go/No-Go 结论。</div>
+        </div>
+      </div>
+
+      <div class="extra-cmds">
+        <div class="extra-card">
+          <div class="flow-cmd">/constraints</div>
+          <div class="flow-title">立项目红线</div>
+          <div class="flow-desc">访谈后生成 <code>CONSTRAINTS.md</code>，盯紧 diff 防止 AI 删测试或加忽略注解凑绿灯。</div>
+        </div>
+        <div class="extra-card">
+          <div class="flow-cmd">/webperf</div>
+          <div class="flow-title">Web 性能审计</div>
+          <div class="flow-desc">先测 Core Web Vitals 再动手优化，提供 Quick / Deep 两档模式。</div>
+        </div>
+        <div class="extra-card">
+          <div class="flow-cmd">/a11y</div>
+          <div class="flow-title">无障碍审计</div>
+          <div class="flow-desc">跑 axe-core / pa11y 并配合键盘与读屏人工核查，对齐 WCAG 2.2 AA。</div>
+        </div>
+        <div class="extra-card">
+          <div class="flow-cmd">/code-simplify</div>
+          <div class="flow-title">代码化简</div>
+          <div class="flow-desc">在行为完全不变的前提下降低嵌套和复杂度，遵循 500 行上限与护栏原则。</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>三个关键小技巧：</strong>
+        ① 有了 Spec 后想减少人工点确认，直接用 <code>/build auto</code>——一次批准计划后自动按任务逐个 TDD 实现并提交，遇到失败才停下来找你；
+        ② 在 Claude Code 里若与内置 <code>/review</code> 撞名，改敲 <code>/agent-skills:review</code>；
+        ③ 在 Cursor / Copilot 等不支持这 10 个斜杠命令的宿主中，直接说“按 <code>spec-driven-development</code> 帮我出方案”或自然语言描述任务，Skill 也会自动命中。
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCENARIO PICKER -->
+    <section id="scenarios">
+      <div class="sec-head">
+        <div><span class="sec-num">03</span><h2 style="display:inline;">我现在想干嘛？点选场景直接抄作业</h2></div>
+        <div class="sec-sub">点击一个真实开发场景，查看推荐组合与可直接发给 AI 的提示词</div>
+      </div>
+
+      <div class="scenario-wrap">
+        <div class="scenario-btns" id="scenario-btns"></div>
+        <div class="sc-result" id="scenario-result"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL 26 SKILLS -->
+    <section id="catalog">
+      <div class="sec-head">
+        <div><span class="sec-num">04</span><h2 style="display:inline;">全部 26 个 Skills 极简速查表</h2></div>
+        <div class="sec-sub">按 7 个阶段筛选，或输入关键词搜索（如 TDD / 安全 / 前端 / API / 报错）</div>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="phase-filters" id="phase-filters">
+          <button class="pf-btn active" data-phase="all">全部 (26)</button>
+          <button class="pf-btn" data-phase="meta">Meta · 路由 (1)</button>
+          <button class="pf-btn" data-phase="define">Define · 定需求 (4)</button>
+          <button class="pf-btn" data-phase="plan">Plan · 拆任务 (1)</button>
+          <button class="pf-btn" data-phase="build">Build · 编码 (7)</button>
+          <button class="pf-btn" data-phase="verify">Verify · 验证 (2)</button>
+          <button class="pf-btn" data-phase="review">Review · 评审 (5)</button>
+          <button class="pf-btn" data-phase="ship">Ship · 交付 (6)</button>
+        </div>
+        <input class="search-input" id="skill-search" type="search" placeholder="搜索技能名、中文说明或适用场景..." aria-label="搜索 26 个技能" />
+      </div>
+
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- SECTION 5: PERSONAS & CHECKLISTS -->
+    <section id="panels">
+      <div class="sec-head">
+        <div><span class="sec-num">05</span><h2 style="display:inline;">5 位专家评审角色 &amp; 7 份核对清单</h2></div>
+        <div class="sec-sub">整仓或插件安装后自动携带，在评审或上线门禁阶段按需调出</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>Agent Personas（专职评审员）</h3>
+          <div class="item-list">
+            <div class="item-row">
+              <code>code-reviewer</code><span class="item-role">资深 Staff 工程师</span>
+              <div class="item-desc">按 5 个维度（正确性、可读性、架构、安全、性能）审代码，“如果我是 Staff 工程师会批准合并吗？”</div>
+            </div>
+            <div class="item-row">
+              <code>test-engineer</code><span class="item-role">QA 测试专家</span>
+              <div class="item-desc">测试策略、边界覆盖分析与“先证明有问题（Prove-It）”模式。</div>
+            </div>
+            <div class="item-row">
+              <code>security-auditor</code><span class="item-role">安全工程师</span>
+              <div class="item-desc">漏洞挖掘、威胁建模、密钥泄露检查与 OWASP Top 10 评估。</div>
+            </div>
+            <div class="item-row">
+              <code>web-performance-auditor</code><span class="item-role">Web 性能工程师 · /webperf</span>
+              <div class="item-desc">Core Web Vitals 实测审计（Quick / Deep 模式），严格执行“没有实测不报数字”的指标诚实规则。</div>
+            </div>
+            <div class="item-row">
+              <code>accessibility-auditor</code><span class="item-role">无障碍工程师 · /a11y</span>
+              <div class="item-desc">WCAG 2.2 AA 合规审查，按真实用户影响程度输出评分卡与修复优先级。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Reference Checklists（按需加载的检查清单）</h3>
+          <div class="item-list">
+            <div class="item-row">
+              <code>definition-of-done.md</code>
+              <div class="item-desc">项目通用的“完成标准”底线，区别于单个任务自己的验收条件。</div>
+            </div>
+            <div class="item-row">
+              <code>testing-patterns.md</code>
+              <div class="item-desc">测试命名、结构组织、Mock 原则，以及 React / API / E2E 实战示例。</div>
+            </div>
+            <div class="item-row">
+              <code>security-checklist.md</code>
+              <div class="item-desc">提交前密钥扫描、鉴权、输入校验、安全响应头、CORS 与 OWASP Top 10。</div>
+            </div>
+            <div class="item-row">
+              <code>performance-checklist.md</code>
+              <div class="item-desc">Core Web Vitals 目标值、前后端性能排查表与实测命令。</div>
+            </div>
+            <div class="item-row">
+              <code>accessibility-checklist.md</code>
+              <div class="item-desc">键盘导航、屏幕阅读器、色彩对比度、ARIA 规范与测试工具。</div>
+            </div>
+            <div class="item-row">
+              <code>observability-checklist.md</code>
+              <div class="item-desc">结构化日志、RED/USE 指标、链路追踪、面向症状的告警与上线前门禁。</div>
+            </div>
+            <div class="item-row">
+              <code>observability / orchestration-patterns.md</code>
+              <div class="item-desc">官方推荐的多专家协同编排模式、反模式与“评审员不得再私自拉评审员”规则。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 4 HABITS -->
+    <section>
+      <div class="sec-head">
+        <div><span class="sec-num">06</span><h2 style="display:inline;">上手必看的 4 条核心心法</h2></div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 先小范围试用，不必一次全塞满</strong>
+          <p>上下文是有限预算。老项目先装 <code>code-review-and-quality</code> + <code>test-driven-development</code> + <code>debugging-and-error-recovery</code> 就能立刻见效。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. Spec 可以很短，但不能没有</strong>
+          <p>只要跨越 2 个以上文件或涉及新接口，先跑一遍 <code>/spec</code> 定清边界和非目标，比写完返工省 5 倍时间。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 别让 AI 在“没有证据”时宣布完成</strong>
+          <p>每当 AI 说“应该修好了”，要求它贴出实际测试输出、构建日志或浏览器验证结果——这正是每个 Skill 末尾的 Verification Gate。</p>
+        </div>
+        <div class="tip-card">
+          <strong>4. Skill 是纯 Markdown，欢迎 Fork 魔改</strong>
+          <p>所有规范都在 <code>skills/&lt;name&gt;/SKILL.md</code>。直接把你们团队的技术栈、命令和代码规范写进去并提交到 Git 仓共享。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>本页面为 <a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a> 的中文一页速查指南（覆盖全部 26 个 Skills · MIT 协议）</div>
+    <div><a href="./">进入完整中文文档站 (skills.addy.ie 中文版) →</a></div>
+  </footer>
+
+  <script>
+    // Copy helper (supports both Clipboard API and file:// fallback)
+    function copyText(text, btn) {
+      const finish = () => {
+        const prev = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('done');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+      } else {
+        fallbackCopy(text, finish);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } finally { ta.remove(); }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy') || '', btn));
+    });
+
+    // Install tabs
+    const tabBtns = document.querySelectorAll('[data-tab]');
+    const panels = document.querySelectorAll('[data-panel]');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-panel') === key));
+      });
+    });
+
+    // Scenarios
+    const SCENARIOS = [
+      {
+        id: 'new-feature',
+        label: '从零做新功能 / 新项目',
+        chain: ['/spec', '/plan', '/build', '/test', '/review', '/ship'],
+        skills: ['spec-driven-development', 'planning-and-task-breakdown', 'incremental-implementation', 'test-driven-development'],
+        explain: '最标准的全生命周期路线：先写清目标与边界，再拆成小切片，测试先行一步步提交，最后自动合前把关。想省去中间反复确认，可在 Plan 批准后用 /build auto。',
+        prompt: '请先按 spec-driven-development 和我确认需求并写出精简 SPEC.md（明确非目标与验收标准），得到我确认后再按 planning-and-task-breakdown 拆成小步任务并逐片 TDD 实现。'
+      },
+      {
+        id: 'vague-idea',
+        label: '想法还很模糊，想先聊透',
+        chain: ['interview-me', 'idea-refine', '/spec'],
+        skills: ['interview-me', 'idea-refine', 'spec-driven-development'],
+        explain: '别一上来就让 AI 猜需求。用 interview-me 让它一次只问一个关键问题，直到把你的真实意图挖清到 ~95% 把握，再收敛成文档。',
+        prompt: '我现在只有个初步想法，请启用 interview-me skill：每次只问我 1 个高价值澄清问题，帮你我把需求边界和取舍聊透后再写 Spec。'
+      },
+      {
+        id: 'bugfix',
+        label: '修棘手 Bug / 测试挂了',
+        chain: ['/test', 'debugging-and-error-recovery', 'test-driven-development'],
+        skills: ['debugging-and-error-recovery', 'browser-testing-with-devtools', 'test-driven-development'],
+        explain: '禁止靠猜盲改代码。严格走五步排障：稳定复现 → 定位根因 → 最小化隔离 → 补失败复现测试再修复 → 回归防护。网页问题配合 Chrome DevTools 取实时 DOM/网络日志。',
+        prompt: '请按 debugging-and-error-recovery 排查这个问题：先复现并定位根因，先写一个能稳定复现失败的测试，修复后贴出完整测试通过日志，不要跳过验证。'
+      },
+      {
+        id: 'standards',
+        label: '立团队规范 / 防止 AI 偷懒凑绿灯',
+        chain: ['/constraints', 'CONSTRAINTS.md'],
+        skills: ['constraint-driven-development', 'context-engineering'],
+        explain: 'AI 一次产出的代码太多看不过来时，通过 /constraints 访谈定下覆盖率、性能、lint 门槛并写入 CONSTRAINTS.md，后续自动监控 diff 里是否偷加 @ts-ignore 或删断言。',
+        prompt: '请运行 constraint-driven-development（/constraints），先扫描现有仓库配置再逐项向我确认质量门槛，最终生成 CONSTRAINTS.md。'
+      },
+      {
+        id: 'high-risk',
+        label: '高风险改动（生产/安全/不可逆操作）',
+        chain: ['doubt-driven-development', '/review', '/ship'],
+        skills: ['doubt-driven-development', 'security-and-hardening', 'deprecation-and-migration'],
+        explain: '面对数据库迁移、权限鉴权或陌生核心代码，启用 doubt-driven-development 对每个关键决策执行独立上下文对抗复核（CLAIM → EXTRACT → DOUBT → RECONCILE），宁可在写时多花一分钟质疑，也不要线上翻车。',
+        prompt: '这项改动涉及核心生产与安全边界，请开启 doubt-driven-development 和 security-and-hardening，对每一步关键假设先做反向质疑与证据核对，再实施修改。'
+      },
+      {
+        id: 'cleanup',
+        label: '代码太乱 / 前端慢 / 查无障碍',
+        chain: ['/code-simplify', '/webperf', '/a11y'],
+        skills: ['code-simplification', 'performance-optimization', 'accessibility-engineering'],
+        explain: '三把专项手术刀：/code-simplify 在保证测试全绿的前提下删冗除杂；/webperf 先跑真实性能指标再优化；/a11y 结合 axe-core/pa11y 与键盘读屏排查 WCAG 2.2 AA。',
+        prompt: '请先运行现有测试确保行为基线全绿，然后按 code-simplification 原则精简这段实现（严禁改变对外行为），最后再跑一遍全量测试给出 diff 对比。'
+      },
+      {
+        id: 'launch',
+        label: '准备合入 / 正式上线发布',
+        chain: ['/review', '/ship'],
+        skills: ['code-review-and-quality', 'ci-cd-and-automation', 'observability-and-instrumentation', 'shipping-and-launch'],
+        explain: '上线前最后两道闸门：/review 做 5 轴代码健康检查，/ship 并行拉起代码、安全、测试、性能 4 个专家角色会审，确认日志告警、Feature Flag 与回滚方案到位后再放行。',
+        prompt: '请按 /ship 流程对当前变更执行上线前门禁核验：检查测试、安全清单、可观测性与回滚预案，输出明确的 Go / No-Go 结论及阻塞项。'
+      }
+    ];
+
+    const scBtnsEl = document.getElementById('scenario-btns');
+    const scResEl = document.getElementById('scenario-result');
+
+    function renderScenario(id) {
+      const s = SCENARIOS.find((x) => x.id === id) || SCENARIOS[0];
+      scBtnsEl.querySelectorAll('.sc-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-sc') === s.id);
+      });
+      scResEl.innerHTML = `
+        <div>
+          <div style="font-size:12px;color:var(--ink-3);font-weight:600;">推荐动作链路</div>
+          <div class="sc-chain">
+            ${s.chain.map((c, i) => `<span class="sc-chip">${c}</span>${i < s.chain.length - 1 ? '<span class="sc-arrow">→</span>' : ''}`).join('')}
+          </div>
+          <p style="margin:0 0 8px;font-size:14px;color:var(--ink-2);">${s.explain}</p>
+          <div style="font-size:12px;color:var(--ink-3);font-weight:600;margin-top:10px;">背后调用的核心 Skills</div>
+          <div class="sc-skills">${s.skills.map((k) => `<span>${k}</span>`).join('')}</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--ink-3);font-weight:600;margin-bottom:6px;">直接复制发给你的 AI 助手</div>
+          <div class="cmd-box" style="white-space:normal;padding-right:76px;font-family:var(--sans);font-size:13.5px;">${s.prompt}<button class="copy-btn" id="sc-copy-btn">复制</button></div>
+        </div>
+      `;
+      document.getElementById('sc-copy-btn').addEventListener('click', (e) => {
+        copyText(s.prompt, e.currentTarget);
+      });
+    }
+
+    SCENARIOS.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.className = 'sc-btn' + (idx === 0 ? ' active' : '');
+      b.textContent = s.label;
+      b.setAttribute('data-sc', s.id);
+      b.addEventListener('click', () => renderScenario(s.id));
+      scBtnsEl.appendChild(b);
+    });
+    renderScenario(SCENARIOS[0].id);
+
+    // All 26 Skills
+    const SKILLS = [
+      // Meta (1)
+      { name: 'using-agent-skills', phase: 'meta', phaseLabel: 'Meta · 路由', cmd: '自动路由入口', what: '把当前任务自动匹配到最合适的工作流 Skill，并定义全套通用协作铁律。', when: '每次开启新会话或不确定该用哪个 Skill 时。' },
+      // Define (4)
+      { name: 'interview-me', phase: 'define', phaseLabel: 'Define · 定需求', cmd: '口令: interview me', what: '一次只问 1 个直击痛点的问题，逐轮深挖你真正想要的，直到达成 ~95% 把握。', when: '需求说得还比较模糊，或想被“深度拷问”厘清边界时。' },
+      { name: 'idea-refine', phase: 'define', phaseLabel: 'Define · 定需求', cmd: '口令: idea refine', what: '通过结构化的发散与收敛思考，把粗糙灵感打磨成可评估的具体方案。', when: '手头只有一个概念想法，需要对比路线和可行性时。' },
+      { name: 'spec-driven-development', phase: 'define', phaseLabel: 'Define · 定需求', cmd: '/spec', what: '写代码前先写好精简 PRD，明确目标、运行命令、目录结构、编码规范、测试与禁区。', when: '启动新项目、新功能或任何跨多文件的较大改动前。' },
+      { name: 'constraint-driven-development', phase: 'define', phaseLabel: 'Define · 定需求', cmd: '/constraints', what: '访谈定下项目质量门槛并写入 CONSTRAINTS.md，拦截 AI 加忽略注解或删测试凑绿灯。', when: '项目还没立书面质量红线，或 AI 产出太快没人逐行把关时。' },
+      // Plan (1)
+      { name: 'planning-and-task-breakdown', phase: 'plan', phaseLabel: 'Plan · 拆任务', cmd: '/plan', what: '把 Spec 拆解成小而可验证的原子任务，写清验收标准与依赖顺序。', when: '已经有 Spec，需要变成一步步可落地的开发清单时。' },
+      // Build (7)
+      { name: 'incremental-implementation', phase: 'build', phaseLabel: 'Build · 编码', cmd: '/build / /build auto', what: '用薄垂直切片推进开发（实现→测试→验证→提交），配合安全默认值与 Feature Flag。', when: '任何需要修改多个文件的实现任务。' },
+      { name: 'test-driven-development', phase: 'build', phaseLabel: 'Build · 编码', cmd: '/test', what: '严格执行 Red-Green-Refactor、80/15/5 测试金字塔、DAMP 原则与 Beyonce Rule。', when: '开发核心逻辑、修 Bug 或变更现有系统行为时。' },
+      { name: 'context-engineering', phase: 'build', phaseLabel: 'Build · 编码', cmd: '按需控制上下文', what: '在正确时机给 AI 喂正确信息：精简 rules 文件、打包上下文与配置 MCP 集成。', when: '新开会话、切换任务或发现 AI 输出质量开始下降时。' },
+      { name: 'source-driven-development', phase: 'build', phaseLabel: 'Build · 编码', cmd: '查官方文档写码', what: '把框架选型与 API 用法锚定在官方一手文档上，标注出处并对未核验项显式告警。', when: '使用不太熟的框架/新版本库，拒绝 AI 凭记忆瞎编 API 时。' },
+      { name: 'doubt-driven-development', phase: 'build', phaseLabel: 'Build · 编码', cmd: '高风险对抗复核', what: '在编写过程拉起独立上下文对关键决策做对抗评审（CLAIM→EXTRACT→DOUBT→RECONCILE）。', when: '涉及生产数据、安全鉴权、不可逆操作或陌生复杂代码时。' },
+      { name: 'frontend-ui-engineering', phase: 'build', phaseLabel: 'Build · 编码', cmd: '前端自动触发', what: '规范组件架构、设计系统、状态管理、响应式布局与 WCAG 2.1 AA 无障碍基础。', when: '开发或重构面向用户的 Web 页面与 UI 组件时。' },
+      { name: 'api-and-interface-design', phase: 'build', phaseLabel: 'Build · 编码', cmd: '接口自动触发', what: '契约先行设计，遵循 Hyrum 定律、单一版本原则、清晰错误语义与边界校验。', when: '设计 REST/RPC 接口、模块边界或对外 SDK 时。' },
+      // Verify (2)
+      { name: 'browser-testing-with-devtools', phase: 'verify', phaseLabel: 'Verify · 验证', cmd: 'DevTools 实测', what: '通过 Chrome DevTools MCP 读取真实运行时 DOM、控制台报错、网络请求与性能剖面。', when: '开发或排查任何在浏览器里运行的前端功能时。' },
+      { name: 'debugging-and-error-recovery', phase: 'verify', phaseLabel: 'Verify · 验证', cmd: '/test / 排障五步', what: '五步排障法：复现→定位→缩范围→修复→加护栏；贯彻“停线原则”与安全回退。', when: '测试挂了、构建失败或出现非预期行为时。' },
+      // Review (5)
+      { name: 'code-review-and-quality', phase: 'review', phaseLabel: 'Review · 评审', cmd: '/review', what: '五轴代码评审，控制单次改动规模（~100 行），使用 Nit/Optional/FYI 分级标签。', when: '准备把代码合并进主分支前。' },
+      { name: 'code-simplification', phase: 'review', phaseLabel: 'Review · 评审', cmd: '/code-simplify', what: '遵循 Chesterton 栅栏原则与 500 行上限，在行为零变化前提下降低复杂度。', when: '代码能跑但绕弯、难读或维护成本过高时。' },
+      { name: 'security-and-hardening', phase: 'review', phaseLabel: 'Review · 评审', cmd: '安全自动触发', what: 'OWASP Top 10 防护、鉴权模式、密钥治理、依赖审计与三层安全边界模型。', when: '处理用户输入、登录鉴权、敏感存储或外部集成时。' },
+      { name: 'performance-optimization', phase: 'review', phaseLabel: 'Review · 评审', cmd: '/webperf', what: '先测量再优化：Core Web Vitals 目标、火焰图定位、包体积分析与反模式识别。', when: '有明确性能指标要求或怀疑出现性能回退时。' },
+      { name: 'accessibility-engineering', phase: 'review', phaseLabel: 'Review · 评审', cmd: '/a11y', what: '基于 axe-core、pa11y 与键盘/读屏实测，对界面做 WCAG 2.2 AA 审计与分级修复。', when: '上线前对页面/组件做无障碍合规体检时。' },
+      // Ship (6)
+      { name: 'git-workflow-and-versioning', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '日常提交规范', what: '主干开发、原子提交、~100 行改动粒度，以及“提交即存档点”的工作节奏。', when: '几乎每次写代码和做 Git 提交时。' },
+      { name: 'ci-cd-and-automation', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '流水线自动触发', what: '质量左移（Shift Left）、越快越安全、Feature Flag 开关与高效失败反馈闭环。', when: '搭建或改造 CI/CD 构建、检查与发布流水线时。' },
+      { name: 'deprecation-and-migration', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '下线/迁移触发', what: '把存量代码当负债管理，安全完成接口弃用公告、双写迁移与旧代码清理。', when: '废弃旧 API、替换底层依赖或做破坏性升级时。' },
+      { name: 'documentation-and-adrs', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '文档/ADR 触发', what: '沉淀架构决策记录（ADR）、接口文档与 Runbook，讲清“为什么这样选”而不止于“做了什么”。', when: '拍板架构选型、调整公开 API 或发布核心功能时。' },
+      { name: 'observability-and-instrumentation', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '上线埋点触发', what: '结构化日志、RED 指标、OpenTelemetry 链路追踪与基于症状的告警（随写随埋）。', when: '给服务加监控埋点或准备上线生产服务时。' },
+      { name: 'shipping-and-launch', phase: 'ship', phaseLabel: 'Ship · 交付', cmd: '/ship', what: '拉起发布前检查清单、灰度放量策略、回滚预案与监控确认，最终输出 Go/No-Go。', when: '临近向生产环境正式部署发布时。' }
+    ];
+
+    const gridEl = document.getElementById('skills-grid');
+    SKILLS.forEach((sk) => {
+      const installCmd = `npx skills add addyosmani/agent-skills --skill ${sk.name}`;
+      const card = document.createElement('article');
+      card.className = 'skill-card';
+      card.setAttribute('data-phase', sk.phase);
+      card.setAttribute('data-search', `${sk.name} ${sk.phaseLabel} ${sk.cmd} ${sk.what} ${sk.when}`.toLowerCase());
+      card.innerHTML = `
+        <div class="skill-top">
+          <span class="skill-name">${sk.name}</span>
+          <span class="phase-badge p-${sk.phase}">${sk.phaseLabel}</span>
+        </div>
+        <p class="skill-what">${sk.what}</p>
+        <p class="skill-when"><strong>何时用：</strong>${sk.when}</p>
+        <div class="skill-foot">
+          <span class="skill-cmd">入口：${sk.cmd}</span>
+          <button class="mini-copy" data-skill-copy="${installCmd}">复制单装命令</button>
+        </div>
+      `;
+      card.querySelector('[data-skill-copy]').addEventListener('click', (e) => {
+        copyText(installCmd, e.currentTarget);
+      });
+      gridEl.appendChild(card);
+    });
+
+    let activePhase = 'all';
+    const searchInput = document.getElementById('skill-search');
+    const filterBtns = document.querySelectorAll('#phase-filters .pf-btn');
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      gridEl.querySelectorAll('.skill-card').forEach((card) => {
+        const matchPhase = activePhase === 'all' || card.getAttribute('data-phase') === activePhase;
+        const matchQuery = !q || (card.getAttribute('data-search') || '').includes(q);
+        card.classList.toggle('hidden', !(matchPhase && matchQuery));
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePhase = btn.getAttribute('data-phase') || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter();
+      });
+    });
+    searchInput.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

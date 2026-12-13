@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build
 export default defineConfig({
-  site: 'https://skills.addy.ie',
+  site: 'https://raiscui.github.io',
+  base: '/skills-addy-ie-zh',
   trailingSlash: 'always',
   integrations: [sitemap()],
   build: {

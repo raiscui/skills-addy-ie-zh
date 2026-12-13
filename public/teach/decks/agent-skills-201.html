@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>agent-skills 201 - The software lifecycle, in practice</title>
-<meta name="description" content="The software lifecycle, in practice. A shareable deck from skills.addy.ie."/>
+<title>agent-skills 201 - 软件开发生命周期实战</title>
+<meta name="description" content="软件开发生命周期实战。来自 skills.addy.ie 的可分享演示文稿。"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -13,7 +13,7 @@
     --accent:#3ed6c5;
     --bg:#000;--surface:#0e0e0e;--border:#2e2e2e;--hair:#1f1f1f;
     --fg:#ededed;--bright:#fff;--muted:#a1a1a1;--dim:#7d7d7d;--faint:#565656;
-    --sans:'Geist','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+    --sans:'Geist','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -37,16 +37,16 @@
   h1{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin-top:1rem;
      background:linear-gradient(180deg,#fff,#bcbcbc);-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(1.55rem,6.6vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:.9rem;color:var(--bright)}
-  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:15ch}
-  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:42ch}
+  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:26ch}
+  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:52ch}
   .foot-note{margin-top:1.7rem;font-size:.95rem;color:var(--dim)}
   .s-bullets ul{margin-top:1.6rem;list-style:none;display:flex;flex-direction:column;gap:1rem}
-  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:46ch}
+  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:54ch}
   .s-bullets li::before{content:'';position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:3px;
     background:var(--accent);box-shadow:0 0 12px var(--accent)}
   .img-wrap{margin-top:1.2rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#000;display:flex}
   .img-wrap img,.img-wrap svg{display:block;width:100%;height:auto}
-  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:60ch}
+  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:68ch}
   .cmd{margin-top:1.5rem;display:block;font-family:var(--mono);font-size:clamp(.95rem,4vw,1.35rem);color:var(--fg);
     background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;white-space:nowrap}
   .cmd .prompt{color:var(--accent);margin-right:.6rem}
@@ -56,11 +56,11 @@
   .s-commands .cmd-cell{font-family:var(--mono);color:var(--accent);width:30%;white-space:nowrap}
   .s-commands .dim{color:var(--faint);text-align:right;font-size:.88em}
   .s-cta{text-align:center;align-items:center;display:flex;flex-direction:column}
-  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:20ch}
+  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:30ch}
   .links{margin-top:1.6rem;display:flex;gap:1rem;font-family:var(--mono);font-size:.85rem;color:var(--dim);flex-wrap:wrap;justify-content:center}
   .brand-foot{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;
     gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);z-index:1}
-  .bf-brand{color:var(--muted)}.bf-dim{color:var(--faint)}.bf-mid{display:none}
+  .bf-brand{color:var(--muted);text-decoration:none;transition:color .15s}.bf-brand:hover{color:#fff}.bf-dim{color:var(--faint)}.bf-back{color:var(--dim)}.bf-mid{display:none}
   .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;z-index:20}
   .nav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:20}
   .nav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(14,14,14,.85);
@@ -104,13 +104,16 @@
     .links{margin-top:3.6cqh;gap:3cqh;font-size:2.2cqh}
     .brand-foot{left:7cqw;right:7cqw;bottom:4.2cqh;font-size:1.8cqh}
     .bf-mid{display:block}
+    .hint{display:flex;align-items:center;padding:0 12px;height:44px;border-radius:10px;border:1px solid var(--hair);
+      background:rgba(14,14,14,.75);font-family:var(--mono);font-size:11px;color:var(--dim);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
     .rotate-hint{display:none}
   }
 
   @media print{
     @page{size:1280px 720px;margin:0}
     body{overflow:visible}.stage{position:static;padding:0;display:block}
-    .progress,.nav,.hint,.rotate-hint{display:none}
+    .progress,.nav,.hint,.rotate-hint,.bf-back{display:none}
     .slide{display:flex!important;width:1280px;height:720px;min-height:0;aspect-ratio:auto;max-height:none;
       border-radius:0;page-break-after:always;border:0;container-type:size;padding:6.4cqh 7cqw;justify-content:center}
     .bf-mid{display:block}
@@ -119,34 +122,34 @@
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <div class="rotate-hint"><b>Best on desktop</b> · rotate to landscape for the full slide view</div>
+  <div class="rotate-hint"><b>桌面端观看最佳</b> · 建议横屏以获得完整幻灯片视图</div>
   <div class="stage">
     <section class="slide" data-i="0"><div class="s s-title">
-        <span class="kicker">THE 201</span>
-        <h1>The SDLC, in practice</h1>
-        <p class="sub">How you actually drive a feature from idea to production</p>
-        <p class="foot-note">Eight commands, six phases, one checkpoint at each step.</p>
+        <span class="kicker">201 实战篇</span>
+        <h1>软件开发生命周期实战</h1>
+        <p class="sub">如何真正推动一个功能从想法走向生产上线</p>
+        <p class="foot-note">八条命令，六个阶段，每一步都设有检查点。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">1 / 8</span>
+            <span class="bf-page">第 1 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="1"><div class="s s-commands">
-        <span class="kicker">THE COMMANDS</span>
-        <h2>Eight commands map to the lifecycle</h2>
-        <table><tr><td class="cmd-cell">/spec</td><td>Define what to build</td><td class="dim">Spec before code</td></tr><tr><td class="cmd-cell">/plan</td><td>Break it into tasks</td><td class="dim">Small, atomic tasks</td></tr><tr><td class="cmd-cell">/build</td><td>Implement incrementally</td><td class="dim">One slice at a time</td></tr><tr><td class="cmd-cell">/test</td><td>Prove it works</td><td class="dim">Tests are proof</td></tr><tr><td class="cmd-cell">/review</td><td>Review before merge</td><td class="dim">Improve code health</td></tr><tr><td class="cmd-cell">/webperf</td><td>Audit performance</td><td class="dim">Measure, then optimize</td></tr><tr><td class="cmd-cell">/code-simplify</td><td>Simplify</td><td class="dim">Clarity over cleverness</td></tr><tr><td class="cmd-cell">/ship</td><td>Deploy</td><td class="dim">Faster is safer</td></tr></table>
+        <span class="kicker">核心命令</span>
+        <h2>八条命令对应完整生命周期</h2>
+        <table><tr><td class="cmd-cell">/spec</td><td>定义要构建的内容</td><td class="dim">代码之前先写规格</td></tr><tr><td class="cmd-cell">/plan</td><td>拆解为可执行任务</td><td class="dim">小而原子的任务单元</td></tr><tr><td class="cmd-cell">/build</td><td>增量式实现功能</td><td class="dim">每次只推进一个切片</td></tr><tr><td class="cmd-cell">/test</td><td>证明功能确实可用</td><td class="dim">测试即证据</td></tr><tr><td class="cmd-cell">/review</td><td>合并前代码审查</td><td class="dim">持续改善代码健康度</td></tr><tr><td class="cmd-cell">/webperf</td><td>性能审计</td><td class="dim">先度量，再优化</td></tr><tr><td class="cmd-cell">/code-simplify</td><td>简化代码</td><td class="dim">清晰胜过炫技</td></tr><tr><td class="cmd-cell">/ship</td><td>部署发布</td><td class="dim">越快迭代越安全</td></tr></table>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">2 / 8</span>
+            <span class="bf-page">第 2 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="2"><div class="s s-diagram">
-        <span class="kicker">SOLO PROJECTS</span>
-        <h2>The daily loop</h2>
+        <span class="kicker">个人项目</span>
+        <h2>日常开发闭环</h2>
         <div class="img-wrap"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Geist, 'Segoe UI', Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -213,74 +216,75 @@
   <text x="1216" y="676" text-anchor="end" font-family="'Geist Mono',monospace" font-size="16" fill="#a1a1a1">npx skills add addyosmani/agent-skills</text>
 </svg>
 </div>
-        <p class="caption">Install once. Drive each phase with a command. Repeat per feature.</p>
+        <p class="caption">一次安装。用命令驱动每个阶段。每个功能依此循环。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">3 / 8</span>
+            <span class="bf-page">第 3 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="3"><div class="s s-bullets">
-        <span class="kicker">DEFINE + PLAN</span>
-        <h2>Get the intent right before writing code</h2>
-        <ul><li>interview-me extracts what you actually want, one question at a time</li><li>spec-driven-development writes objectives, structure, tests, and boundaries</li><li>planning-and-task-breakdown turns the spec into small, ordered, verifiable tasks</li></ul>
+        <span class="kicker">定义 + 规划</span>
+        <h2>写代码前先对齐意图</h2>
+        <ul><li>interview-me 通过逐个提问，挖掘你真正想要的需求</li><li>spec-driven-development 明确目标、结构、测试与边界条件</li><li>planning-and-task-breakdown 将规格拆解为有序、可验证的小任务</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">4 / 8</span>
+            <span class="bf-page">第 4 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="4"><div class="s s-bullets">
-        <span class="kicker">BUILD + VERIFY</span>
-        <h2>Write it in slices, prove each one</h2>
-        <ul><li>incremental-implementation lands thin vertical slices, rollback-friendly</li><li>test-driven-development enforces red, green, refactor with a real test pyramid</li><li>Anti-rationalization tables stop "I will add tests later" before it happens</li><li>debugging-and-error-recovery finds the root cause instead of guessing</li></ul>
+        <span class="kicker">构建 + 验证</span>
+        <h2>切片实现，逐个验证</h2>
+        <ul><li>incremental-implementation 交付薄垂直切片，随时易于回滚</li><li>test-driven-development 用真实的测试金字塔严格执行红-绿-重构</li><li>反合理化对照表在萌芽阶段就拦住“之后再补测试”的借口</li><li>debugging-and-error-recovery 定位根本原因，而不是盲目猜测</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">5 / 8</span>
+            <span class="bf-page">第 5 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="5"><div class="s s-bullets">
-        <span class="kicker">REVIEW + SHIP</span>
-        <h2>Gate on quality, then roll out</h2>
-        <ul><li>code-review-and-quality runs a five-axis review with severity labels</li><li>security-and-hardening applies OWASP Top 10 prevention and boundary checks</li><li>shipping-and-launch handles staged rollouts, monitoring, and rollback</li></ul>
+        <span class="kicker">审查 + 发布</span>
+        <h2>严守质量门禁，再灰度发布</h2>
+        <ul><li>code-review-and-quality 运行包含严重性标签的五维代码审查</li><li>security-and-hardening 应用 OWASP Top 10 防护与边界检查</li><li>shipping-and-launch 负责分阶段发布、监控告警与回滚预案</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">6 / 8</span>
+            <span class="bf-page">第 6 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="6"><div class="s s-code">
-        <span class="kicker">HANDS-OFF</span>
-        <h2>Approve the plan once, let it run</h2>
+        <span class="kicker">自动推进</span>
+        <h2>批准一次计划，其余交给它执行</h2>
         <pre class="cmd"><span class="prompt">$</span> /build auto</pre>
-        <p class="sub">Generates the plan and implements every task in one approved pass. Still test-driven, still committed per task, still pauses on failures.</p>
+        <p class="sub">在一次授权中生成计划并实现所有任务。依然保持测试驱动、逐任务提交，并在失败时自动暂停。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">7 / 8</span>
+            <span class="bf-page">第 7 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="7"><div class="s s-cta">
-        <h2>Drive the whole lifecycle with a checkpoint at each phase</h2>
+        <h2>驱动完整生命周期，每个阶段都有检查点把关</h2>
         <pre class="cmd"><span class="prompt">$</span> npx skills add addyosmani/agent-skills</pre>
         <div class="links"><span>skills.addy.ie/lifecycle</span><span>github.com/addyosmani/agent-skills</span></div>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 201</span>
-            <span class="bf-page">8 / 8</span>
+            <span class="bf-page">第 8 / 8 页</span>
           </footer>
         </section>
   </div>
   <div class="nav">
-    <button id="prev" aria-label="Previous slide">‹</button>
-    <button id="next" aria-label="Next slide">›</button>
+    <span class="hint">← / → 翻页 · F 全屏 · P 打印</span>
+    <button id="prev" aria-label="上一页" title="上一页 (←)">‹</button>
+    <button id="next" aria-label="下一页" title="下一页 (→)">›</button>
   </div>
 <script>
   const slides=[...document.querySelectorAll('.slide')];

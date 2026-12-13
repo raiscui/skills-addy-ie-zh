@@ -1,21 +1,22 @@
 ---
 import { REPO_URL } from '../data/skills';
+import { withBase } from '../utils/url';
 const year = 2026;
 const cols = [
   {
-    title: 'Product',
+    title: '产品导航',
     links: [
-      { href: '/skills/', label: 'Skills catalog' },
-      { href: '/tutorials/', label: 'Tutorials' },
-      { href: '/lifecycle/', label: 'The lifecycle' },
-      { href: '/loops/', label: 'Loop engineering' },
-      { href: '/teach/', label: 'Teach & share' },
-      { href: '/compare/', label: 'How it compares' },
-      { href: '/docs/getting-started/', label: 'Getting started' },
+      { href: '/skills/', label: '技能目录' },
+      { href: '/tutorials/', label: '教程指南' },
+      { href: '/lifecycle/', label: '工程生命周期' },
+      { href: '/loops/', label: '工作流循环' },
+      { href: '/teach/', label: '教学与分享' },
+      { href: '/compare/', label: '方案对比' },
+      { href: '/docs/getting-started/', label: '快速上手' },
     ],
   },
   {
-    title: 'Setup',
+    title: '安装配置',
     links: [
       { href: '/docs/getting-started/', label: 'Claude Code' },
       { href: '/docs/getting-started/', label: 'Codex' },
@@ -24,11 +25,11 @@ const cols = [
     ],
   },
   {
-    title: 'Resources',
+    title: '相关资源',
     links: [
       { href: REPO_URL, label: 'GitHub ↗', external: true },
-      { href: REPO_URL + '/blob/main/CONTRIBUTING.md', label: 'Contributing ↗', external: true },
-      { href: REPO_URL + '/tree/main/evals', label: 'Evals framework ↗', external: true },
+      { href: REPO_URL + '/blob/main/CONTRIBUTING.md', label: '参与贡献 ↗', external: true },
+      { href: REPO_URL + '/tree/main/evals', label: '评估框架 ↗', external: true },
       { href: 'https://addyosmani.com', label: 'addyosmani.com ↗', external: true },
     ],
   },
@@ -39,7 +40,7 @@ const cols = [
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="brand">
+        <a href={withBase('/')} class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
               <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
@@ -49,8 +50,7 @@ const cols = [
           <span>agent<span class="brand-dim">-skills</span></span>
         </a>
         <p class="footer-tag">
-          Production-grade engineering skills for AI coding agents. Encode senior-engineer
-          workflows across the full lifecycle.
+          面向 AI 编程代理的生产级工程技能，将资深工程师的软件全生命周期工作流沉淀为可复用规范。
         </p>
         <p class="footer-cmd mono">npx skills add addyosmani/agent-skills</p>
       </div>
@@ -61,7 +61,7 @@ const cols = [
             {col.links.map((l) => (
               <li>
                 <a
-                  href={l.href}
+                  href={l.external ? l.href : withBase(l.href)}
                   {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}
                   >{l.label}</a
                 >
@@ -73,10 +73,10 @@ const cols = [
     </div>
     <hr class="hairline" />
     <div class="footer-bottom">
-      <p>© {year} agent-skills · MIT licensed</p>
+      <p>© {year} agent-skills · 本站为 skills.addy.ie 的中文翻译版 · 原作基于 MIT 协议开源</p>
       <p>
-        Built by <a href="https://github.com/addyosmani" target="_blank" rel="noopener">Addy Osmani</a>
-        &amp; contributors
+        由 <a href="https://github.com/addyosmani" target="_blank" rel="noopener">Addy Osmani</a>
+        与社区贡献者构建
       </p>
     </div>
   </div>

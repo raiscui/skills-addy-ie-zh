@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>agent-skills 101 - Production-grade skills for AI coding agents</title>
-<meta name="description" content="Production-grade skills for AI coding agents. A shareable deck from skills.addy.ie."/>
+<title>agent-skills 101 - 面向 AI 编程智能体的生产级工程技能</title>
+<meta name="description" content="面向 AI 编程智能体的生产级工程技能。来自 skills.addy.ie 的可分享演示文稿。"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -13,7 +13,7 @@
     --accent:#52a8ff;
     --bg:#000;--surface:#0e0e0e;--border:#2e2e2e;--hair:#1f1f1f;
     --fg:#ededed;--bright:#fff;--muted:#a1a1a1;--dim:#7d7d7d;--faint:#565656;
-    --sans:'Geist','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+    --sans:'Geist','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -37,16 +37,16 @@
   h1{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin-top:1rem;
      background:linear-gradient(180deg,#fff,#bcbcbc);-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(1.55rem,6.6vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:.9rem;color:var(--bright)}
-  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:15ch}
-  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:42ch}
+  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:26ch}
+  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:52ch}
   .foot-note{margin-top:1.7rem;font-size:.95rem;color:var(--dim)}
   .s-bullets ul{margin-top:1.6rem;list-style:none;display:flex;flex-direction:column;gap:1rem}
-  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:46ch}
+  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:54ch}
   .s-bullets li::before{content:'';position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:3px;
     background:var(--accent);box-shadow:0 0 12px var(--accent)}
   .img-wrap{margin-top:1.2rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#000;display:flex}
   .img-wrap img,.img-wrap svg{display:block;width:100%;height:auto}
-  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:60ch}
+  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:68ch}
   .cmd{margin-top:1.5rem;display:block;font-family:var(--mono);font-size:clamp(.95rem,4vw,1.35rem);color:var(--fg);
     background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;white-space:nowrap}
   .cmd .prompt{color:var(--accent);margin-right:.6rem}
@@ -56,11 +56,11 @@
   .s-commands .cmd-cell{font-family:var(--mono);color:var(--accent);width:30%;white-space:nowrap}
   .s-commands .dim{color:var(--faint);text-align:right;font-size:.88em}
   .s-cta{text-align:center;align-items:center;display:flex;flex-direction:column}
-  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:20ch}
+  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:30ch}
   .links{margin-top:1.6rem;display:flex;gap:1rem;font-family:var(--mono);font-size:.85rem;color:var(--dim);flex-wrap:wrap;justify-content:center}
   .brand-foot{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;
     gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);z-index:1}
-  .bf-brand{color:var(--muted)}.bf-dim{color:var(--faint)}.bf-mid{display:none}
+  .bf-brand{color:var(--muted);text-decoration:none;transition:color .15s}.bf-brand:hover{color:#fff}.bf-dim{color:var(--faint)}.bf-back{color:var(--dim)}.bf-mid{display:none}
   .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;z-index:20}
   .nav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:20}
   .nav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(14,14,14,.85);
@@ -104,13 +104,16 @@
     .links{margin-top:3.6cqh;gap:3cqh;font-size:2.2cqh}
     .brand-foot{left:7cqw;right:7cqw;bottom:4.2cqh;font-size:1.8cqh}
     .bf-mid{display:block}
+    .hint{display:flex;align-items:center;padding:0 12px;height:44px;border-radius:10px;border:1px solid var(--hair);
+      background:rgba(14,14,14,.75);font-family:var(--mono);font-size:11px;color:var(--dim);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
     .rotate-hint{display:none}
   }
 
   @media print{
     @page{size:1280px 720px;margin:0}
     body{overflow:visible}.stage{position:static;padding:0;display:block}
-    .progress,.nav,.hint,.rotate-hint{display:none}
+    .progress,.nav,.hint,.rotate-hint,.bf-back{display:none}
     .slide{display:flex!important;width:1280px;height:720px;min-height:0;aspect-ratio:auto;max-height:none;
       border-radius:0;page-break-after:always;border:0;container-type:size;padding:6.4cqh 7cqw;justify-content:center}
     .bf-mid{display:block}
@@ -119,45 +122,45 @@
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <div class="rotate-hint"><b>Best on desktop</b> · rotate to landscape for the full slide view</div>
+  <div class="rotate-hint"><b>桌面端观看最佳</b> · 建议横屏以获得完整幻灯片视图</div>
   <div class="stage">
     <section class="slide" data-i="0"><div class="s s-title">
-        <span class="kicker">THE 101</span>
+        <span class="kicker">101 入门篇</span>
         <h1>agent-skills</h1>
-        <p class="sub">Production-grade engineering skills for AI coding agents</p>
-        <p class="foot-note">What they are, and why they matter.</p>
+        <p class="sub">面向 AI 编程智能体的生产级工程技能</p>
+        <p class="foot-note">它们是什么，以及为什么重要。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">1 / 8</span>
+            <span class="bf-page">第 1 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="1"><div class="s s-statement">
-        <span class="kicker">THE PROBLEM</span>
-        <h2 class="big">AI coding agents default to the shortest path.</h2>
-        <p class="sub">That usually means skipping specs, tests, and reviews. The practices that make software reliable are the first to go.</p>
+        <span class="kicker">问题所在</span>
+        <h2 class="big">AI 编程智能体默认会走最短路径。</h2>
+        <p class="sub">这通常意味着跳过规格说明、测试与代码审查。让软件可靠的工程实践往往最先被省掉。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">2 / 8</span>
+            <span class="bf-page">第 2 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="2"><div class="s s-bullets">
-        <span class="kicker">THE IDEA</span>
-        <h2>A skill is a workflow, not a prompt</h2>
-        <ul><li>Structured steps the agent follows, with checkpoints and exit criteria</li><li>An anti-rationalization table that rebuts the excuses to skip a step</li><li>Red flags that signal the process is being violated</li><li>Verification that demands evidence: tests, build output, runtime data</li></ul>
+        <span class="kicker">核心理念</span>
+        <h2>技能是工作流，而不是提示词</h2>
+        <ul><li>智能体遵循的结构化步骤，包含检查点与退出条件</li><li>反合理化对照表，逐条反驳跳过某一步骤的借口</li><li>红旗信号，用于提示流程正在被违反</li><li>强制要求证据的验证机制：测试、构建输出、运行时数据</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">3 / 8</span>
+            <span class="bf-page">第 3 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="3"><div class="s s-diagram">
-        <span class="kicker">ANATOMY</span>
-        <h2>Every skill has the same shape</h2>
+        <span class="kicker">结构剖析</span>
+        <h2>每个技能都遵循相同的结构</h2>
         <div class="img-wrap"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Geist, 'Segoe UI', Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -229,17 +232,17 @@
   <text x="1216" y="686" text-anchor="end" font-family="'Geist Mono',monospace" font-size="16" fill="#a1a1a1">24 structured skills</text>
 </svg>
 </div>
-        <p class="caption">Frontmatter routes the work. The body is a process. Guardrails and proof are built in.</p>
+        <p class="caption">Frontmatter 负责路由任务，正文定义执行流程，护栏与验证证据内置其中。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">4 / 8</span>
+            <span class="bf-page">第 4 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="4"><div class="s s-diagram">
-        <span class="kicker">THE LIFECYCLE</span>
-        <h2>One command per phase, Define to Ship</h2>
+        <span class="kicker">生命周期</span>
+        <h2>从定义到上线，每个阶段对应一条命令</h2>
         <div class="img-wrap"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Geist, 'Segoe UI', Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -334,52 +337,53 @@
   <text x="1216" y="646" text-anchor="end" font-family="'Geist Mono',monospace" font-size="17" fill="#a1a1a1">npx skills add addyosmani/agent-skills</text>
 </svg>
 </div>
-        <p class="caption">24 skills spanning the whole SDLC. The right ones load automatically for each phase.</p>
+        <p class="caption">24 个技能覆盖完整软件开发生命周期 (SDLC)，每个阶段自动加载所需技能。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">5 / 8</span>
+            <span class="bf-page">第 5 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="5"><div class="s s-code">
-        <span class="kicker">GET STARTED</span>
-        <h2>Install into 70+ agents in one command</h2>
+        <span class="kicker">快速开始</span>
+        <h2>一条命令安装到 70+ 款智能体</h2>
         <pre class="cmd"><span class="prompt">$</span> npx skills add addyosmani/agent-skills</pre>
-        <p class="sub">Works with Claude Code, Codex, Cursor, Copilot, and more. Or add a single skill with --skill.</p>
+        <p class="sub">支持 Claude Code、Codex、Cursor、Copilot 等工具。也可使用 --skill 参数仅添加单个技能。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">6 / 8</span>
+            <span class="bf-page">第 6 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="6"><div class="s s-bullets">
-        <span class="kicker">YOUR FIRST WIN</span>
-        <h2>Start with a spec, then build</h2>
-        <ul><li>Run /spec to write a short PRD before any code</li><li>Run /build to implement in thin, tested slices</li><li>Every slice is committed and verified individually</li><li>You approve at each checkpoint. Nothing ships on vibes.</li></ul>
+        <span class="kicker">首次上手</span>
+        <h2>先写规格说明，再动手构建</h2>
+        <ul><li>运行 /spec，在写任何代码前先产出简短的 PRD</li><li>运行 /build，以小步、经过测试的切片方式逐步实现</li><li>每个切片都会独立提交并单独验证</li><li>你在每个检查点亲自确认把关，绝不靠“感觉”上线</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">7 / 8</span>
+            <span class="bf-page">第 7 / 8 页</span>
           </footer>
         </section>
 <section class="slide" data-i="7"><div class="s s-cta">
-        <h2>Give your agent a senior engineer’s instincts</h2>
+        <h2>赋予你的智能体资深工程师般的工程直觉</h2>
         <pre class="cmd"><span class="prompt">$</span> npx skills add addyosmani/agent-skills</pre>
         <div class="links"><span>skills.addy.ie</span><span>github.com/addyosmani/agent-skills</span></div>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 101</span>
-            <span class="bf-page">8 / 8</span>
+            <span class="bf-page">第 8 / 8 页</span>
           </footer>
         </section>
   </div>
   <div class="nav">
-    <button id="prev" aria-label="Previous slide">‹</button>
-    <button id="next" aria-label="Next slide">›</button>
+    <span class="hint">← / → 翻页 · F 全屏 · P 打印</span>
+    <button id="prev" aria-label="上一页" title="上一页 (←)">‹</button>
+    <button id="next" aria-label="下一页" title="下一页 (→)">›</button>
   </div>
 <script>
   const slides=[...document.querySelectorAll('.slide')];

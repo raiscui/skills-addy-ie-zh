@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skills.addy.ie/sitemap-index.xml
+Sitemap: https://raiscui.github.io/skills-addy-ie-zh/sitemap-index.xml

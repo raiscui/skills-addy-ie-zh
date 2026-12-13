@@ -3,35 +3,33 @@ import Base from '../../layouts/Base.astro';
 import CopyCommand from '../../components/CopyCommand.astro';
 import { tutorials, RUN_MODES } from '../../data/tutorials';
 import { INSTALL_CMD } from '../../data/skills';
+import { withBase } from '../../utils/url';
 ---
 
 <Base
-  title="Tutorials - agent-skills"
-  description="Run these end-to-end with your agent: build a new app, add a feature to an existing codebase, or wrap the skills in a loop. Reproducible in Claude Code or Codex, grounded in the real pack."
+  title="教程 - agent-skills"
+  description="用你的 Agent 从头到尾跑通这些实战流程：构建全新应用、在现有代码库中添加功能，或将技能封装进循环。可在 Claude Code 或 Codex 中复现，完全基于真实技能包。"
 >
   <section class="tut-hero">
     <div class="grid-bg"></div>
     <div class="tut-hero-glow" aria-hidden="true"></div>
     <div class="container tut-hero-inner">
-      <span class="eyebrow">Tutorials</span>
-      <h1 class="tut-h1">Learn the pack by shipping something</h1>
+      <span class="eyebrow">教程</span>
+      <h1 class="tut-h1">通过真实交付来掌握技能包</h1>
       <p class="tut-lede">
-        Three walkthroughs you run with your own agent, start to finish. Each maps every step
-        to a real command and skill, tells you what it buys you, and works the same in Claude
-        Code or Codex. Copy a prompt, watch the agent work, understand why the step matters.
+        三个端到端实战演练，直接用你自己的 Agent 从头跑到尾。每一步都对应真实的命令与技能，说明它为你带来什么价值，且在 Claude Code 与 Codex 中运行方式一致。复制提示词，观察 Agent 工作，理解每一步背后的意义。
       </p>
       <div class="tut-hero-cmd">
-        <CopyCommand command={INSTALL_CMD} label="First, install the pack" />
+        <CopyCommand command={INSTALL_CMD} label="首先，安装技能包" />
       </div>
     </div>
   </section>
 
   <section class="container tut-run">
     <div class="run-card">
-      <h2 class="run-title">How to run each step</h2>
+      <h2 class="run-title">如何运行每一步</h2>
       <p class="run-sub">
-        Every step below has a copyable prompt that works in any agent. If your tool has native
-        commands, the shorthand is faster.
+        下方每一步都配有可复制的提示词，适用于任何 Agent。如果你的工具支持原生命令，使用快捷指令会更快。
       </p>
       <div class="run-grid">
         {RUN_MODES.map((m) => (
@@ -46,16 +44,16 @@ import { INSTALL_CMD } from '../../data/skills';
 
   <section class="container tut-list">
     {tutorials.map((t) => (
-      <a href={`/tutorials/${t.slug}/`} class="tut-card card" style={`--h:${t.hue}`}>
+      <a href={withBase(`/tutorials/${t.slug}/`)} class="tut-card card" style={`--h:${t.hue}`}>
         <div class="tut-card-main">
           <div class="tut-card-top">
             <span class="tut-scenario"><span class="tut-dot"></span>{t.scenario}</span>
-            <span class="tut-meta mono">{t.steps.length} steps · {t.time} · {t.difficulty}</span>
+            <span class="tut-meta mono">{t.steps.length} 步 · {t.time} · {t.difficulty}</span>
           </div>
           <h3 class="tut-card-title">{t.title}</h3>
           <p class="tut-card-sum">{t.summary}</p>
           <span class="tut-start">
-            Start tutorial
+            开始教程
             <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
@@ -67,12 +65,11 @@ import { INSTALL_CMD } from '../../data/skills';
   <section class="container tut-foot">
     <div class="tut-foot-inner">
       <p>
-        These teach the workflow, not a stack. The apps are vehicles. Once the loop feels natural,
-        the same sequence works on anything you build.
+        这些教程教你的是工作流，而不是某个技术栈。示例应用只是载体；一旦你熟悉了这个循环，同样的流程适用于你构建的任何项目。
       </p>
       <div class="tut-foot-links">
-        <a href="/lifecycle/" class="btn btn-secondary">See the lifecycle</a>
-        <a href="/loops/" class="btn btn-secondary">Loop engineering</a>
+        <a href={withBase('/lifecycle/')} class="btn btn-secondary">查看生命周期</a>
+        <a href={withBase('/loops/')} class="btn btn-secondary">循环工程</a>
       </div>
     </div>
   </section>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>agent-skills 301 - Teams and customization</title>
-<meta name="description" content="Teams and customization. A shareable deck from skills.addy.ie."/>
+<title>agent-skills 301 - 团队协作与定制</title>
+<meta name="description" content="团队协作与定制。来自 skills.addy.ie 的可分享演示文稿。"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -13,7 +13,7 @@
     --accent:#f56ba0;
     --bg:#000;--surface:#0e0e0e;--border:#2e2e2e;--hair:#1f1f1f;
     --fg:#ededed;--bright:#fff;--muted:#a1a1a1;--dim:#7d7d7d;--faint:#565656;
-    --sans:'Geist','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+    --sans:'Geist','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -37,16 +37,16 @@
   h1{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin-top:1rem;
      background:linear-gradient(180deg,#fff,#bcbcbc);-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(1.55rem,6.6vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:.9rem;color:var(--bright)}
-  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:15ch}
-  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:42ch}
+  h2.big{font-size:clamp(1.9rem,8vw,2.9rem);max-width:26ch}
+  .sub{margin-top:1rem;font-size:clamp(1.02rem,4.2vw,1.28rem);line-height:1.5;color:var(--muted);max-width:52ch}
   .foot-note{margin-top:1.7rem;font-size:.95rem;color:var(--dim)}
   .s-bullets ul{margin-top:1.6rem;list-style:none;display:flex;flex-direction:column;gap:1rem}
-  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:46ch}
+  .s-bullets li{position:relative;padding-left:1.6rem;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.35;color:var(--fg);max-width:54ch}
   .s-bullets li::before{content:'';position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:3px;
     background:var(--accent);box-shadow:0 0 12px var(--accent)}
   .img-wrap{margin-top:1.2rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#000;display:flex}
   .img-wrap img,.img-wrap svg{display:block;width:100%;height:auto}
-  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:60ch}
+  .caption{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--dim);max-width:68ch}
   .cmd{margin-top:1.5rem;display:block;font-family:var(--mono);font-size:clamp(.95rem,4vw,1.35rem);color:var(--fg);
     background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;white-space:nowrap}
   .cmd .prompt{color:var(--accent);margin-right:.6rem}
@@ -56,11 +56,11 @@
   .s-commands .cmd-cell{font-family:var(--mono);color:var(--accent);width:30%;white-space:nowrap}
   .s-commands .dim{color:var(--faint);text-align:right;font-size:.88em}
   .s-cta{text-align:center;align-items:center;display:flex;flex-direction:column}
-  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:20ch}
+  .s-cta h2{font-size:clamp(1.7rem,7vw,2.6rem);max-width:30ch}
   .links{margin-top:1.6rem;display:flex;gap:1rem;font-family:var(--mono);font-size:.85rem;color:var(--dim);flex-wrap:wrap;justify-content:center}
   .brand-foot{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;
     gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);z-index:1}
-  .bf-brand{color:var(--muted)}.bf-dim{color:var(--faint)}.bf-mid{display:none}
+  .bf-brand{color:var(--muted);text-decoration:none;transition:color .15s}.bf-brand:hover{color:#fff}.bf-dim{color:var(--faint)}.bf-back{color:var(--dim)}.bf-mid{display:none}
   .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;z-index:20}
   .nav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:20}
   .nav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(14,14,14,.85);
@@ -104,13 +104,16 @@
     .links{margin-top:3.6cqh;gap:3cqh;font-size:2.2cqh}
     .brand-foot{left:7cqw;right:7cqw;bottom:4.2cqh;font-size:1.8cqh}
     .bf-mid{display:block}
+    .hint{display:flex;align-items:center;padding:0 12px;height:44px;border-radius:10px;border:1px solid var(--hair);
+      background:rgba(14,14,14,.75);font-family:var(--mono);font-size:11px;color:var(--dim);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
     .rotate-hint{display:none}
   }
 
   @media print{
     @page{size:1280px 720px;margin:0}
     body{overflow:visible}.stage{position:static;padding:0;display:block}
-    .progress,.nav,.hint,.rotate-hint{display:none}
+    .progress,.nav,.hint,.rotate-hint,.bf-back{display:none}
     .slide{display:flex!important;width:1280px;height:720px;min-height:0;aspect-ratio:auto;max-height:none;
       border-radius:0;page-break-after:always;border:0;container-type:size;padding:6.4cqh 7cqw;justify-content:center}
     .bf-mid{display:block}
@@ -119,23 +122,23 @@
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <div class="rotate-hint"><b>Best on desktop</b> · rotate to landscape for the full slide view</div>
+  <div class="rotate-hint"><b>桌面端观看最佳</b> · 建议横屏以获得完整幻灯片视图</div>
   <div class="stage">
     <section class="slide" data-i="0"><div class="s s-title">
-        <span class="kicker">THE 301</span>
-        <h1>Teams and customization</h1>
-        <p class="sub">Scale the discipline across a team, and bend it to your stack</p>
-        <p class="foot-note">Review panels, context budgets, custom skills, and evals.</p>
+        <span class="kicker">301 进阶篇</span>
+        <h1>团队协作与定制</h1>
+        <p class="sub">将工程规范扩展到整个团队，并适配你的技术栈</p>
+        <p class="foot-note">评审小组、上下文预算、自定义技能与评测体系。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">1 / 7</span>
+            <span class="bf-page">第 1 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="1"><div class="s s-diagram">
-        <span class="kicker">TEAM PROJECTS</span>
-        <h2>Ship past a panel, not a rubber stamp</h2>
+        <span class="kicker">团队项目</span>
+        <h2>通过多专家评审把关，而非走过场</h2>
         <div class="img-wrap"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Geist, 'Segoe UI', Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -220,17 +223,17 @@
   <text x="1216" y="676" text-anchor="end" font-family="'Geist Mono',monospace" font-size="16" fill="#a1a1a1">npx skills add addyosmani/agent-skills</text>
 </svg>
 </div>
-        <p class="caption">/ship fans out to four specialist personas in parallel, then merges one go / no-go.</p>
+        <p class="caption">/ship 会并行分发给四位专家角色进行评审，再汇总出唯一的是否放行结论。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">2 / 7</span>
+            <span class="bf-page">第 2 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="2"><div class="s s-diagram">
-        <span class="kicker">CUSTOMIZE</span>
-        <h2>Four ways to make it yours</h2>
+        <span class="kicker">按需定制</span>
+        <h2>四种方式打造专属技能集</h2>
         <div class="img-wrap"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Geist, 'Segoe UI', Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -304,62 +307,63 @@
   <text x="1216" y="694" text-anchor="end" font-family="'Geist Mono',monospace" font-size="16" fill="#a1a1a1">MIT licensed</text>
 </svg>
 </div>
-        <p class="caption">Install all, pick a few, edit them, or write your own. Skills are plain Markdown.</p>
+        <p class="caption">全量安装、按需挑选、修改微调或自行编写。技能本身就是纯 Markdown 文件。</p>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">3 / 7</span>
+            <span class="bf-page">第 3 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="3"><div class="s s-bullets">
-        <span class="kicker">CONTEXT ENGINEERING</span>
-        <h2>Load only what the task needs</h2>
-        <ul><li>More context is not better. Context is a budget you spend deliberately.</li><li>context-engineering configures rules files and packs the right information</li><li>Working on UI? Load frontend-ui-engineering. Debugging? Load the debugging skill.</li><li>The using-agent-skills meta-skill routes each task to the right workflow</li></ul>
+        <span class="kicker">上下文工程</span>
+        <h2>只加载当前任务所需的内容</h2>
+        <ul><li>上下文不是越多越好。上下文是需要精打细算的预算。</li><li>context-engineering 用于配置规则文件并精准打包所需信息</li><li>做 UI 开发时加载 frontend-ui-engineering，排查问题时加载调试技能。</li><li>using-agent-skills 元技能会自动将每项任务路由到对应工作流</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">4 / 7</span>
+            <span class="bf-page">第 4 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="4"><div class="s s-bullets">
-        <span class="kicker">MEASURE IT</span>
-        <h2>The skills are measured, not asserted</h2>
-        <ul><li>A three-tier eval framework lives in the repo</li><li>Tier 1 checks structure. Tier 2 checks routing so no two skills collide.</li><li>Tier 3 grades a real execution trace against per-skill expectations</li><li>Some of it runs in CI, so regressions are caught early</li></ul>
+        <span class="kicker">量化评测</span>
+        <h2>技能靠实测验证，而非空口断言</h2>
+        <ul><li>仓库内置了一套三层评测框架</li><li>第 1 层检查文件结构；第 2 层检查路由准确性，确保技能之间互不冲突。</li><li>第 3 层根据每个技能的预期标准，对真实执行轨迹进行评分</li><li>部分评测会在 CI 中持续运行，以便尽早捕获回归问题</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">5 / 7</span>
+            <span class="bf-page">第 5 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="5"><div class="s s-bullets">
-        <span class="kicker">ROLL OUT</span>
-        <h2>One source of truth for the whole team</h2>
-        <ul><li>Commit your edited skills to version control</li><li>Every engineer and their agent share the same conventions</li><li>Spec and task artifacts are living documents during the work</li><li>New team members inherit the standards on day one</li></ul>
+        <span class="kicker">团队推广</span>
+        <h2>整个团队共享唯一事实来源</h2>
+        <ul><li>将编辑后的技能提交到版本控制系统</li><li>每位工程师和他们的智能体都遵循同一套工程约定</li><li>规格说明和任务产物在开发过程中作为活文档持续演进</li><li>新成员在入职第一天即可无缝继承团队标准</li></ul>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">6 / 7</span>
+            <span class="bf-page">第 6 / 7 页</span>
           </footer>
         </section>
 <section class="slide" data-i="6"><div class="s s-cta">
-        <h2>Encode your team’s standards once. Every agent follows them.</h2>
+        <h2>一次沉淀团队规范，所有智能体自动遵循。</h2>
         <pre class="cmd"><span class="prompt">$</span> npx skills add addyosmani/agent-skills</pre>
         <div class="links"><span>skills.addy.ie/teach</span><span>github.com/addyosmani/agent-skills</span></div>
       </div>
           <footer class="brand-foot">
-            <span class="bf-brand">agent<span class="bf-dim">-skills</span></span>
+            <a class="bf-brand" href="../">agent<span class="bf-dim">-skills</span> <span class="bf-back">· 返回网站</span></a>
             <span class="bf-mid">agent-skills 301</span>
-            <span class="bf-page">7 / 7</span>
+            <span class="bf-page">第 7 / 7 页</span>
           </footer>
         </section>
   </div>
   <div class="nav">
-    <button id="prev" aria-label="Previous slide">‹</button>
-    <button id="next" aria-label="Next slide">›</button>
+    <span class="hint">← / → 翻页 · F 全屏 · P 打印</span>
+    <button id="prev" aria-label="上一页" title="上一页 (←)">‹</button>
+    <button id="next" aria-label="下一页" title="下一页 (→)">›</button>
   </div>
 <script>
   const slides=[...document.querySelectorAll('.slide')];

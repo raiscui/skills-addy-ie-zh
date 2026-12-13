@@ -3,23 +3,22 @@ import Base from '../layouts/Base.astro';
 import Lifecycle from '../components/Lifecycle.astro';
 import { phases, skillsByPhase, phaseMap } from '../data/skills';
 import { commands } from '../data/agents';
+import { withBase } from '../utils/url';
 
 const orderedGroups = skillsByPhase.filter((g) => g.skills.length > 0);
 ---
 
 <Base
-  title="The lifecycle - agent-skills"
-  description="Eight slash commands mapped one-to-one to the software lifecycle: Define, Plan, Build, Verify, Review, Ship. Each activates the right skills automatically."
+  title="生命周期 - agent-skills"
+  description="将八个斜杠命令与软件生命周期一一映射：Define、Plan、Build、Verify、Review、Ship。每个阶段都会自动激活对应的技能。"
 >
   <section class="lc-hero">
     <div class="grid-bg"></div>
     <div class="container lc-hero-inner">
-      <span class="eyebrow">The lifecycle</span>
-      <h1 class="lc-h1">Define → Ship, one command per phase</h1>
+      <span class="eyebrow">生命周期</span>
+      <h1 class="lc-h1">从 Define 到 Ship，每个阶段对应一个命令</h1>
       <p class="lc-lede">
-        Most skill packs are a flat list. agent-skills is organized the way software
-        actually gets built - six phases, eight commands, with a human checkpoint at
-        each step and the right skills loading automatically.
+        大多数技能包只是扁平的列表，而 agent-skills 按照软件真实的构建方式来组织——六个阶段、八个命令，每一步都设有人工检查点，并自动加载匹配的技能。
       </p>
     </div>
   </section>
@@ -31,7 +30,7 @@ const orderedGroups = skillsByPhase.filter((g) => g.skills.length > 0);
   </section>
 
   <section class="container lc-commands">
-    <h2 class="lc-h2">The eight commands</h2>
+    <h2 class="lc-h2">八个斜杠命令</h2>
     <div class="cmd-grid">
       {commands.map((c) => (
         <div class="card cmd-card">
@@ -42,17 +41,13 @@ const orderedGroups = skillsByPhase.filter((g) => g.skills.length > 0);
       ))}
     </div>
     <p class="lc-auto-note">
-      <strong>Want fewer manual steps?</strong> <code>/build auto</code> generates the plan and
-      implements every task in one approved pass - you approve the plan once, then it runs
-      autonomously. It removes the human stepping <em>between</em> tasks, not the verification:
-      every task is still test-driven and committed individually, and it pauses on failures.
-      Running the skills inside loops or a software factory? See <a href="/loops/">loop engineering</a>.
+      <strong>想要更少手动步骤？</strong><code>/build auto</code> 会在一次批准后生成计划并实现所有任务——你只需批准一次计划，后续即可自主执行。它省去的是任务<em>之间</em>的人工介入，而不是验证环节：每个任务依然采用测试驱动并独立提交，遇到失败时也会暂停。想在循环或软件工厂中运行这些技能？请参阅<a href={withBase('/loops/')}>循环工程</a>。
     </p>
   </section>
 
   <section class="container lc-phases">
-    <h2 class="lc-h2">Skills by phase</h2>
-    <p class="lc-p">Reach for any skill directly, or let the meta-skill route you.</p>
+    <h2 class="lc-h2">按阶段浏览技能</h2>
+    <p class="lc-p">可以直接选用任意技能，也可以交给元技能（meta-skill）为你自动路由。</p>
 
     <div class="phase-list">
       {orderedGroups.map((group) => (
@@ -70,7 +65,7 @@ const orderedGroups = skillsByPhase.filter((g) => g.skills.length > 0);
           <ul class="phase-skills">
             {group.skills.map((s) => (
               <li>
-                <a href={`/skills/${s.slug}/`} class="phase-skill">
+                <a href={withBase(`/skills/${s.slug}/`)} class="phase-skill">
                   <span class="phase-skill-name mono">{s.name}</span>
                   <span class="phase-skill-sum">{s.summary}</span>
                   <span class="phase-skill-arrow" aria-hidden="true">→</span>
